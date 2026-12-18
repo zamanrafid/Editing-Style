@@ -132,7 +132,8 @@ Zeyon channel voice (auto, no user recording needed): set settings before voicin
 edge `en-US-ChristopherNeural` (young reliable male, college-student energy), speed 1.15.
 Other channels differ on purpose: Zenost `en-US-AndrewNeural`, Revost `en-GB-OliverNeural`,
 Reyon `en-US-EricNeural`. If an ElevenLabs key is ever added to `keys.env`, ElevenLabs
-becomes the auto default. User's own recording always wins if provided.
+becomes the auto default **for Zenost only** — Alex's voice must NEVER be used on Zeyon.
+User's own Zeyon recording always wins if provided.
 
 ## Formats: Shorts (9:16) AND Long (16:9) — both mandatory
 

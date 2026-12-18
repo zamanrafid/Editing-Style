@@ -127,7 +127,9 @@ Revost channel voice (auto, no user recording needed): set settings before voici
 edge `en-GB-OliverNeural` (British male, CEO/president authority), speed 1.0 stately.
 Other channels differ on purpose: Zenost `en-US-AndrewNeural`, Reyon `en-US-EricNeural`,
 Zeyon `en-US-ChristopherNeural`. If an ElevenLabs key is ever added to `keys.env`,
-ElevenLabs becomes the auto default. User's own recording always wins if provided.
+ElevenLabs becomes the auto default **for Zenost only** — Alex's voice
+(`en-US-AndrewNeural` fallback / user's Alex mp3) must NEVER be used on Revost.
+User's own Revost recording always wins if provided.
 
 ## Formats: Shorts (9:16) AND Long (16:9) — both mandatory
 

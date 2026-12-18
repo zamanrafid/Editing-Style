@@ -20,6 +20,20 @@ house style. Talk to the user like a beginner: short friendly lines, do the work
 
 Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 LUFS, music always audible.**
 
+## Xenost copy checklist (beat the original, don't just copy it)
+
+Measured from Xenost's "can't feel pain" + banana videos — copy the *craft*, never the footage/script:
+- [ ] Twist word lands with boom+growl hit AND face/zoom cut on that exact word
+- [ ] Physical gag per beat (fall, crash, chase, prop drop) — no talking-only beats
+- [ ] Scene/angle changes every 1–2s (our punch-zoom recut keeps 2+ cuts/s in one room)
+- [ ] Escalation: finale bigger than intro (more people, bigger faces, crowd)
+- [ ] Narration as fast as engine allows (target 38s per ~160 words; Xenost ~5wps is the ceiling to chase)
+- [ ] One-word captions pop word-by-word (engine default) — never sentence blocks
+- [ ] Thumbnail = the single most shocking real frame + 3–5 word hook text
+- [ ] Twist sound also at the *second* reveal (owner behind) — Xenost stacks hits per reveal chain
+
+Beating it: add our zoom punch-ins + vignette polish + louder music bed on top of the Xenost formula.
+
 ## 1. Story + voice (speed matters most)
 
 - User script: use word for word. One clear sentence = one beat.
@@ -31,6 +45,13 @@ Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 L
   `en-US-AndrewNeural` speed 1.1 (warm adult narrator). The user must NOT need to
   supply voice each time — automatic is the default. (If an ElevenLabs key is ever
   added to `keys.env`, ElevenLabs generation becomes the auto default instead.)
+- **🎙️ Alex voice = Zenost channel ONLY.** The user's ElevenLabs "Alex" recordings
+  (vo_raw.mp3) are exclusive to Zenost videos — never reuse Alex for Revost/Reyon/Zeyon.
+  Alex cannot be auto-generated without an ElevenLabs API key in `keys.env`
+  (elevenlabs.io → Profile → API Keys; paste into keys.env yourself, never in chat).
+  With a key: set provider `elevenlabs` ONLY for Zenost videos, restore the channel's
+  edge voice for the other three channels. Without a key: Alex mp3 per video if the
+  user supplies one, else Andrew auto-voice — say which was used in delivery.
   Per-channel voices: Revost `en-GB-OliverNeural` 1.0 · Reyon `en-US-EricNeural` 1.15 ·
   Zeyon `en-US-ChristopherNeural` 1.15. Set `settings.json` voice block to the
   channel's voice before voicing, and say which voice was used in delivery.
