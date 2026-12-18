@@ -129,8 +129,8 @@ Saturation ×1.12, sharpness ×1.4.
 ## Voice
 
 Zeyon channel voice (auto, no user recording needed): set settings before voicing —
-edge `en-US-ChristopherNeural` (young reliable male, college-student energy), speed 1.15.
-Other channels differ on purpose: Zenost `en-US-AndrewNeural`, Revost `en-GB-OliverNeural`,
+edge `en-US-RogerNeural` (lively young male, college-student energy), speed 1.15.
+Other channels differ on purpose: Zenost `en-US-ChristopherNeural` (Alex-style pick), Revost `en-GB-OliverNeural`,
 Reyon `en-US-EricNeural`. If an ElevenLabs key is ever added to `keys.env`, ElevenLabs
 becomes the auto default **for Zenost only** — Alex's voice must NEVER be used on Zeyon.
 User's own Zeyon recording always wins if provided.

@@ -125,8 +125,8 @@ Saturation ×1.15, sharpness ×1.4. Keep it youthful/bright, not luxury-dark.
 
 Reyon channel voice (auto, no user recording needed): set settings before voicing —
 edge `en-US-EricNeural` (young energetic male), speed 1.15. Other channels differ on
-purpose: Zenost `en-US-AndrewNeural`, Revost `en-GB-OliverNeural`,
-Zeyon `en-US-ChristopherNeural`. If an ElevenLabs key is ever added to `keys.env`,
+purpose: Zenost `en-US-ChristopherNeural` (Alex-style), Revost `en-GB-OliverNeural`,
+Zeyon `en-US-RogerNeural`. If an ElevenLabs key is ever added to `keys.env`,
 ElevenLabs becomes the auto default **for Zenost only** — Alex's voice must NEVER be
 used on Reyon. User's own Reyon recording always wins if provided.
 

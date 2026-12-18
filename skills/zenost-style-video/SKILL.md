@@ -42,9 +42,10 @@ Beating it: add our zoom punch-ins + vignette polish + louder music bed on top o
   recording at `bounce/clips/<name>/audio/vo_raw.mp3` (always wins over TTS).
   Engine speeds up to 1.25× max and tightens pauses. Target ~4 words/s.
 - **No recording? Auto-voice per channel (set before running `voice`):** Zenost =
-  `en-US-AndrewNeural` speed 1.1 (warm adult narrator). The user must NOT need to
+  `en-US-ChristopherNeural` speed 1.15 — user-picked as the closest free match to the
+  Alex (ElevenLabs) style (young energetic male). The user must NOT need to
   supply voice each time — automatic is the default. (If an ElevenLabs key is ever
-  added to `keys.env`, ElevenLabs generation becomes the auto default instead.)
+  added to `keys.env`, real Alex generation becomes the Zenost auto default instead.)
 - **🎙️ Alex voice = Zenost channel ONLY.** The user's ElevenLabs "Alex" recordings
   (vo_raw.mp3) are exclusive to Zenost videos — never reuse Alex for Revost/Reyon/Zeyon.
   Alex cannot be auto-generated without an ElevenLabs API key in `keys.env`
@@ -53,7 +54,7 @@ Beating it: add our zoom punch-ins + vignette polish + louder music bed on top o
   edge voice for the other three channels. Without a key: Alex mp3 per video if the
   user supplies one, else Andrew auto-voice — say which was used in delivery.
   Per-channel voices: Revost `en-GB-OliverNeural` 1.0 · Reyon `en-US-EricNeural` 1.15 ·
-  Zeyon `en-US-ChristopherNeural` 1.15. Set `settings.json` voice block to the
+  Zeyon `en-US-RogerNeural` 1.15. Set `settings.json` voice block to the
   channel's voice before voicing, and say which voice was used in delivery.
 
 ## 2. Staging rules (plan.json) — expressions first
