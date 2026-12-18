@@ -1,0 +1,248 @@
+---
+name: zenost-style-video
+description: Make Zenost-style vertical Roblox story Shorts (Town Story engine) matching Xenost, GreenBroRants, zastey-44 and Gorilla Dad channels — fast narration, cut every 1–2s, big expressions, twist boom sound, loud music bed, and bold thumbnails. Use whenever the user wants a Zenost video, a story Short in this style, or mentions these channels.
+---
+
+# Zenost-Style Video (Xenost / GreenBroRants / zastey / Gorilla Dad style)
+
+Make finished vertical Shorts in the **Town Story engine** (`Town-Story-FIXED-FINAL.zip`) with this
+house style. Talk to the user like a beginner: short friendly lines, do the work, never dump errors.
+
+## Style targets (measured from the reference channels)
+
+| Channel | Video | Length | Cuts/sec | Narration speed | Loudness |
+|---|---|---|---|---|---|
+| Xenost | "My brother CAN'T feel pain!" | 42s | 1.6/s | ~5.2 words/s (very fast) | -13.4 LUFS, TP 0.0 |
+| Xenost | banana-grow video | 60s | bursts every ~1.3s | ~3.8 words/s | hot peaks |
+| GreenBroRants | "One Awake" | 156s | 1.25/s | 3.8 words/s | -17.0 LUFS |
+| zastey-44 | "STRONGEST person" | 50s | **2.37/s** (fastest cuts) | 4.1 words/s | -16.1 LUFS |
+| GorillaDadoffical | "my WIFE controls my muscles!" | 93s | 1.58/s | 3.0 words/s | -13.4 LUFS |
+
+Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 LUFS, music always audible.**
+
+## 1. Story + voice (speed matters most)
+
+- User script: use word for word. One clear sentence = one beat.
+- Length: 40–60s of narration is ideal.
+- Voice normally: `python make_video.py voice <name> --target 38` with the user's ElevenLabs
+  recording at `bounce/clips/<name>/audio/vo_raw.mp3` (always wins over TTS).
+  Engine speeds up to 1.25× max and tightens pauses. Target ~4 words/s.
+  No recording? Use settings voice (edge) with speed already in settings.
+
+## 2. Staging rules (plan.json) — expressions first
+
+Cast for Zenost universe: zenost, zenost_girlfriend (gf), teacher (gf's dad), principal (real owner),
+zenost_mom (mom), zenost_dad/big_brother/little_brother/grandpa/grandma/cat.
+
+**Every beat must have movement + a face for every actor on screen:**
+- Set a face at **w0** for *every* character in the beat (speaker + listeners), then re-set at the
+  key word. Default classic-avatar faces are smiling — if you don't set a face, people smile through
+  serious lines. This was the #1 bug in the first hotel video.
+- Correct face choices (engine textures in `assets/generated/faces/`):
+  - Shouting/reveal: `furious` (dad scolding), `scream` (scream lines, final punchline)
+  - Shock: `shock` (O mouth) or `terror` (wide eyes + sweat)
+  - Suspicious/calm authority: `sus` or `smug` (half-lidded) — owners, smug mom
+  - Laughing: `joy` (closed eyes) — only on actual laugh words
+  - Scared listening: `worried`
+- **⚠️ hop/jump verbs force a `joy` (laughing) face while airborne.** Never use hop/jump on a beat
+  whose face must stay shock/terror/scream — use the `shock` verb or `pose` (hands_on_head,
+  hands_on_face hides the face — avoid on face shots; use hands_on_head instead) instead.
+  If a jump is needed, re-set the face right after the landing word.
+- **⚠️ `point` verb turns the whole body** → BACK shots. Use pose `"point"` (arm only) instead.
+- Movement per beat: walk/run short lane moves, wave, pose, nod, look (≤45°), hop only where joy fits.
+  No standing-still beats. People ≥4.5 studs apart (smaller room = overlap flags).
+- Shots: explicit `shots` with close/xclose on the speaker at key words, az within ±25,
+  cuts at least every ~2s, never >3s. Centre wide shots on the group, not the speaker.
+- Hook (beat 1): big motion from frame 1 — run toward camera, fall, reveal. Check measures
+  2.5+ studs movement in the first second.
+- Places: every line in the place it names. No hotel set exists — `bedroom` set is the hotel room
+  (bed/desk/beanbag). `life: [0,0]` for private-room scenes.
+
+## 3. Sound design (the twist sound is the signature)
+
+Continuous music + hits on twists + whooshes on cuts. Engine gives footsteps/foley automatically.
+
+**Twist hit recipe** (from Xenost banana/pain videos: 49Hz sub thump + sharp crack + growl):
+synthesised 0.8s hit, placed at every reveal word with a 0.2s riser before it:
+- Sub punch: sine sweep 115→37Hz, `exp(-t*5.2)` decay, gain 1.25 (scaled ×0.3 overall to avoid clipping)
+- Crack: high-passed noise burst `exp(-t*48)` + click sweep 1400→280Hz — the sharp transient
+- Growl: sawtooth pitch drop 230→68Hz, tanh soft-clip, `exp(-t*4.2)`, gain 0.38
+- Minor stab: triangle stack 165+233+330Hz, `exp(-t*8)`, gain 0.13
+- Riser: sine sweep 200→1800Hz over 0.18s before the hit, gain 0.07
+
+Place hits at the exact twist words from `timings.json` (reveal word, "behind", "screamed",
+phone ring, final punch word). Full track code: see `make_twist2.py` pattern (numpy, 44.1kHz stereo).
+
+**Levels:** music bed **-12dB under voice** (`--music-db 12`, default 21 is too quiet — bed RMS was
+-42dB i.e. inaudible), SFX gains boosted ×1.6 in plan, final loudnorm **-13.5 LUFS, TP -1.5**.
+Music: use `audio/music.mp3` (instrumental loop, no singing) if present, else engine synth bed.
+
+## 4. Render pipeline (this laptop is slow — follow this exactly)
+
+Eevee on this machine is CPU/iGPU-bound: 1080p samples24 ≈ 85s/frame (≈5 hours) even with
+NVIDIA forced. **Render the master at 720×1280, samples 16, `--quality final`**, then upscale.
+Expected ~25s/frame/job at jobs=4, ~100 min for 42s. Timeout must exceed the render
+(shell timeout ≥4h) or the tool kills it at 1h.
+
+```
+python make_video.py new <name> --text "<script>"
+# put user's mp3 at bounce/clips/<name>/audio/vo_raw.mp3
+python make_video.py voice <name> --target 38
+# write plan.json (faces at w0 for everyone, movement, shots)
+python make_video.py check <name>        # repeat until "0 problem(s)"
+python make_video.py preview <name> --jobs 4
+# look at sheet_*.jpg yourself, fix staging, check again
+python bounce/tools/story_render.py bounce/clips/<name> --res 720x1280 --samples 16 --quality final --jobs 4 --music-db 12
+# if a segment fails: retry only it, then post completes automatically:
+python bounce/tools/story_render.py bounce/clips/<name> --res 720x1280 --samples 16 --quality final --jobs 1 --segs <n> --music-db 12
+```
+
+Failure modes seen: segment crash mid-render (retry that `--segs` alone), missing frames in post
+("segment N has X frames, expected Y" → render that segment), shell timeout kill (restart with
+bigger timeout; finished segment frames stay on disk and `--segs` reuses the rest).
+
+## Reference-level editing — ALL in Blender (mandatory)
+
+Everything is edited/rendered in **Blender** (Town Story engine bake → Eevee render →
+engine post). No external footage, no Premiere/CapCut cuts. Match the reference
+channels' editing signatures, then beat them on polish:
+
+| Reference | Signature to copy |
+|---|---|
+| Xenost (pain/banana) | Twist-word boom+growl on EVERY reveal word; scene/action change per word; dad grows = sub-bass swell + sleeves-rip moment poses |
+| GreenBroRants | One-word-rule concepts ("One Awake"); prop carries the gag (clocks, money, signs); longer runtimes OK (90–150s) when story needs it |
+| zastey-44 | Fastest cutting (2.4 cuts/s): cut on EVERY action word, transformation chains, held signs ("SAY IT AGAIN") as story props |
+| GorillaDadoffical | Muscle-control gags: body grows/shrinks per line, wife/ma controls dad — use `sink`/girth + pose combos for Dad beats |
+
+House rules distilled from all four:
+- **Cut on the action word**, never after it. Whoosh only on place change.
+- **Transformations on words**: size/pose/face change exactly at the trigger word
+  (banana word, dad reveal, scream) — never before/after.
+- **Held signs/props tell the twist** (sticky note, sign, phone): hold item must be
+  visible in the shot that names it (check PICTURE enforces this).
+- **Crowd/chaos escalation** at climax (extras, followers) — finale bigger than intro.
+- Captions: engine one-word Fredoka lowercase at 61% — keep, it matches all four channels.
+
+### Blender visual pipeline (exact settings that make it look 3D/pro)
+
+Render is **Eevee (Blender 5.3)** via `bounce/render/blender_render.py`:
+- **Compositor (built per look):** Exposure → **Bloom/Glare** (threshold 0.85–0.92,
+  strength 0.35–0.6, size 0.5–0.6, Quality High in final) → sRGB → saturation/contrast/lift
+  (Roblox ColorCorrection style) → back to linear. Bloom gives the glowing-windows pop.
+- **Looks per set** (`render/sets.py` LOOKS): `room` (warm lamp + window, sat 1.05,
+  bloom 0.4) for bedroom/hotel; `hall` (bright fluorescent, clean whites) for corridors;
+  `day` (sun 2° penumbra shadows + distance haze) outdoors; `dusk` (low warm sun,
+  long shadows) for dramatic entrances. Pick look by beat mood via `"look"` in plan.
+- **DOF auto by shot size:** wide 0px blur, medium ~3px, close-up 5.5–6px (@540w, ×2 @1080).
+  Faces stay sharp, backgrounds melt — this is the depth. Never disable.
+- **Motion blur 0.5 shutter, 2 steps** — moving characters smear naturally.
+- **Final quality:** raytraced GI/reflections ON, shadow rays 3, fast GI (distance 6),
+  shadow resolution scale 1.0, TAA samples 16 @720p master → upscale 1080p (see below).
+- Spring (Potemer-style) animation from the bake — bouncy easing on every move;
+  camera follow/kick/punch on falls and reveals is automatic in shots.
+- Post in engine: vivid grade → one-word captions → foley/music mix -13.5 LUFS.
+  Then polish pass (section 5): zoom punch-ins at twists, twist-boom track, vignette,
+  1080p upscale. No step may be skipped for a "final file".
+
+## Camera angles, SFX, expression & Blender visual — best practice (mandatory)
+
+### Camera angles (never the same twice in a row)
+- Every beat gets 2–3 shots: mix `size` (wide → medium → close/xclose) and `height`
+  (`ground` = low heroic angle for dad/boss reveals, `chest` = normal, `high` = looking
+  down on a scared kid/student) and `az` (−50…+50). Never repeat the same az/size twice in a row.
+- Twist/reveal word = cut to **xclose on the speaker's face** at that exact word (`at: "w<reveal>"`).
+- Listener reaction cut right after (shock/scream face, az from the opposite side).
+- Runners/walkers: `follow: true`. Falls/impacts: add a low `ground` shot.
+- Wide shots must centre the group (camera x=0), never the speaker, or neighbours crop out.
+- Check must stay 0 problems: BACK (>80° from lens), BLOCK, INSIDE, EDGE/TINY all fail the render.
+
+### SFX (layered, on action words — not just twists)
+- Twist hits (boom recipe in section 3) on every reveal word, riser 0.2s before.
+- Action sounds on the word they happen: `wood_knock` (knocks), `door_open`/`door_close`
+  (door beats), `ding` (phone), `sparkle` (pop-in reveals), `boing` (falls/screams),
+  `thud` (impacts/landings), `whoosh` (place changes only), `ui_pop` (small accents).
+- Footsteps/cloth/landings are automatic foley — walking beats get sound for free.
+- Gains: plan sfx ×1.6 (cap 1.8). Target ≈63+ events per 45s, sfx RMS ≈ −24dB
+  (about 6dB under voice RMS), peaks hitting −1.5dBTP after loudnorm −13.5 LUFS.
+
+### Expression (best way)
+- Face at w0 for EVERY actor + re-assert at key words. Default avatar faces smile —
+  an unset face is a wrong face.
+- Pair face with pose where it helps: `pose` verb accepts `"face"` — e.g.
+  hands_on_head + shock, point pose + furious, both_arms_up + scream/joy.
+- Listeners always react (shock/terror/scream/worried) — never leave a bystander neutral-smiling.
+- ⚠️ hop/jump forces joy face in the air — remove hops on shock/scream beats or re-set
+  the face on the landing word. ⚠️ `point` *verb* turns the body (BACK) — use pose `point`.
+- Look direction: small `look` turns (≤45°) toward the speaker; never turn backs to lens.
+- Verify in preview sheets at the actual key-word frames, not beat midpoints only.
+
+### Blender visual (best quality that actually finishes on this laptop)
+- Engine is Eevee. **Final quality ON** (`--quality final`): raytraced GI/reflections,
+  shadow rays 3, fast GI, shadow resolution scale 1.0 — set in `blender_render.py`.
+- DOF auto (on by default): wides sharp, mediums slight bg blur, close-ups stronger blur —
+  this is the "3D" depth feel. Motion blur 0.5 shutter on. Don't disable either.
+- **Render master 720×1280 @ samples 16, jobs 4**, then upscale to 1080×1920
+  (lanczos + unsharp, crf18). Native 1080p samples24 = ~85s/frame ≈ 5 hours on this
+  laptop (Intel iGPU software path) — never promise it; upscale looks planted-identical
+  after YouTube recompression.
+- Ray tracing resolution stays `"2"` (half-res traces). `"1"` (full-res) is 2–3× slower
+  for invisible gain. Anisotropic filtering 16× is already set (crisp textures).
+- Grade: engine post `vivid` preset — do not stack extra saturation filters.
+
+## 5. Polish pass (after the 720p master, no re-render)
+
+1. **Upscale to 1080p:** `scale=1080:1920:flags=lanczos,unsharp=5:5:0.8:5:5:0.0`, libx264 crf18 slow.
+2. **Zoom punch-ins at twists:** split video at twist times; zoom pieces use
+   `crop=iw/(1+0.005*n):ih/(1+0.005*n):centered,scale=1080:1920` (no commas in expressions —
+   ffmpeg splits filters on commas). Twist windows: reveal word −0.4s … +1.1s.
+3. **Vignette** `vignette=PI/5` on all pieces.
+4. **Audio:** mix twist-hit track, loudnorm I=-13.5 TP=-1.5, alimiter 0.95.
+
+## 6. Thumbnail (Xenost style, 1080×1920 PNG)
+
+References are frame-grabs: huge character, one-word top text. Our stronger version:
+- Big furious/shocked dad face top-center sticker (white border), gf scream bottom-left,
+  Zenost shocked bottom-right — crops from the final video frames
+- **Never crop through the burned-in caption line** (61% height): crop faces above it
+  (dad chin above caption, gf mouth above caption) or the word fragments look like errors
+- Text top: Montserrat 900, white with thick black stroke; keyword in yellow (`DAD?!`)
+- Bottom red banner, auto-fit font so text never overflows: `WHO'S THE REAL OWNER?!`
+- Saturation ×1.12, sharpness ×1.4
+- Save to `Downloads\<Name>_Thumbnail.png`; user uploads via YouTube Studio custom thumbnail
+
+## 7. Delivery checklist
+
+- [ ] check = 0 problems, preview sheets looked at by me (faces correct per beat, nobody cropped)
+- [ ] Final file 1080×1920, ~40–60s, loudness ≈ -13.5 LUFS measured with ffprobe/loudnorm
+- [ ] Twist hits land on reveal words (timings.json), music audible under voice
+- [ ] Thumbnail viewed by me, no caption fragments, no cut-off faces/text
+- [ ] Tell user exactly: file path, duration, and that voice/music balance should be ear-checked
+- [ ] Honest limits: characters are engine puppets (no lip-sync beyond captions),
+      one-room stories can't scene-hop like reference channels
+
+## ⚠️ Strike / channel-safety rules (mandatory, every video)
+
+The user runs 4 channels (Zenost / Revost / Reyon / Zeyon), one universe each.
+When the user just says a name — "Revost", "Reyon", "Zeyon", "Zenost" — use ONLY
+that character's skill and cast. Never mix universes in one video.
+
+1. **Original renders only** — never download and reuse clips/audio from Xenost,
+   GreenBroRants, zastey, Gorilla Dad or anyone else. Style inspiration only.
+2. **Original music only** — code-generated bed or synth loop. No copyrighted songs.
+   This is the #1 strike cause.
+3. **Thumbnail must show a real moment** from the video. Misleading thumbnails
+   (fake money, characters not in the video) = policy strike risk.
+4. **No identical re-uploads** — vary script, camera, music, expressions every video
+   (YouTube "reused content" policy). Never copy another channel's script.
+5. **Family-friendly** — no profanity in captions/title/thumbnail, no gore/detail
+   violence, no real-person likeness claims. Roblox-style blocky world is fine.
+6. **One universe per channel** — same file on multiple channels risks
+   reused-content flags. Zenost videos: Zenost cast/sets/clothing only.
+7. Titles unique per video; no fake claims ("100% real", fake money/gore bait).
+
+## Reference channels
+
+- Xenost: https://www.youtube.com/@Xenost-j3i — boom twists, fastest narration, huge close-ups
+- GreenBroRants: https://www.youtube.com/@GreenBroRants — longer stories, prop-heavy frames
+- zastey-44: https://www.youtube.com/@zastey-44 — fastest cuts (2.4/s)
+- GorillaDadoffical: https://www.youtube.com/@GorillaDadoffical-h3z — muscle/grow transformations

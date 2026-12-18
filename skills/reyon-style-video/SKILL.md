@@ -1,0 +1,127 @@
+---
+name: reyon-style-video
+description: Reyon universe videos — young-adult friendship/hangout comedy Shorts in the Town Story engine. Trigger: user says "Reyon" (or Reyon, best friend, girlfriend, hangout) and wants a video edited in this style. Strictly the Reyon channel: reyon, reyon_best_friend, reyon_close_friend, reyon_girlfriend. Never mix Zenost/Revost/Zeyon characters into a Reyon video.
+---
+
+# Reyon Style Video (friends / hangout channel)
+
+The user has 4 channels, one per universe. This skill is ONLY for the **Reyon** channel.
+When the user just says "Reyon", make the video in this style immediately — no questions.
+
+## Cast (use only these)
+
+| Role | Avatar | Look |
+|---|---|---|
+| Reyon (main, young adult) | `reyon` | Grown-up main character, relaxed |
+| Best friend (hype man) | `reyon_best_friend` | Loud, loyal, terrible advice |
+| Close friend | `reyon_close_friend` | Calm friend, dry jokes |
+| Girlfriend | `reyon_girlfriend` | Bright, brutally honest |
+
+## Sets (closest engine sets, in order)
+
+- Hangout/cafe street: `school_front`
+- Park hangout: `park`, playground: `playground`
+- Cafeteria/food scenes: `cafeteria`
+- Reyon's room: `bedroom`
+- Never use office/maze/north_pole sets for Reyon.
+
+## Tone & script style
+
+Young-adult friendship comedy: best-friend trust-me disasters, girlfriend catching lies,
+group-chat plans gone wrong, small money/food bets. Twist pattern: plan sounds easy →
+friend ruins it → girlfriend saves/reveals. Light slang OK, zero swearing,
+no romance beyond playful/family-friendly.
+
+## Shared house style (same measurements as zenost-style-video)
+
+Read the `zenost-style-video` skill first, then apply Reyon differences below.
+Essentials:
+
+- Cuts every 0.7–2.5s (Reyon can be slightly calmer than Zenost: aim ~1.6 cuts/s), no shot >3s
+- Narration ~3.8–4.2 words/s, target 40–60s total
+- Face at w0 for EVERY actor every beat (best friend panic = `terror`,
+  girlfriend caught-you = `scream`/`angry`, Reyon smug = `smug`, friend deadpan = `sus`)
+- ⚠️ hop/jump forces joy face — remove hops where face must stay serious/shocked
+- Movement every beat: walk/run to meet, wave, point pose, hands_on_head panic,
+  dance/jump only on celebration beats
+- Twist sound on reveal words: sub boom + crack + growl + short riser (see shared skill)
+- Music bed -12dB under voice, loudness -13.5 LUFS, music must be original/code-made
+- Hook: friend group running/arguing in first second, big motion
+
+## Reference-level editing — ALL in Blender (mandatory)
+
+Reference signatures to copy (measured): zastey-44 fastest cutting (2.37 cuts/s) —
+Reyon targets that energy on montage/disaster chains; Xenost twist booms on every
+reveal word; GreenBroRants held signs/props carry the joke ("SAY IT AGAIN" signs);
+GorillaDad growth swells for best-friend power moments. Reyon rule: cut on the
+action word, transformation/reaction exactly on the trigger word, never after.
+
+**Blender pipeline (all editing in Blender/Eevee, no external footage):**
+- Compositor: exposure → bloom glare (final = High, threshold .85–.92, strength ~0.4) →
+  sRGB → sat/contrast/lift. `day` look for park/street, `hall` for cafeteria,
+  `room` for Reyon's room. Pick via plan `"look"`.
+- DOF auto (close-ups ~6px@540 background blur) + motion blur 0.5 — keep both ON.
+- Final quality: raytraced GI ON, shadow rays 3, fast GI, shadow scale 1.0.
+- Master 720×1280 samples16 → upscale 1080p (native 1080p ≈5h here, never).
+- Engine post (vivid grade, captions, foley/music mix) then polish pass:
+  zoom punch-ins at twists, twist-boom track, vignette (zenost-style-video §5).
+
+## Camera / SFX / Expression / Blender visual (mandatory, best practice)
+
+**Camera angles:** 2–3 shots per beat, never same az/size twice in a row. Trust-me disaster
+reveals = xclose on Reyon's/best friend's face at the reveal word, girlfriend reaction
+cut from the opposite az, hangout wides = `high` angle group shots, runs = follow shots.
+Wide shots centre the group. Check must be 0 problems (BACK/BLOCK/INSIDE/EDGE).
+
+**SFX:** twist boom (sub 115→37Hz punch + crack transient + growl + minor stab,
+0.2s riser before) on reveal/"caught" words; pops on jumps/landings (`thud`),
+phone `ding`, sparkle on plan reveals, whoosh only on place changes, footsteps
+automatic. Gains ×1.6, ≈60+ events/video, music -12dB under voice,
+loudnorm -13.5 LUFS TP -1.5. Original/code-made music only.
+
+**Expression:** face at w0 for EVERY actor + re-assert at key words. Reyon smug =
+`smug`, best-friend panic = `terror`/`shock`, caught lying = `scream`/`angry` on
+girlfriend, deadpan friend = `sus`, celebration only = joy hop faces allowed.
+⚠️ hop/jump forces joy face — remove hops on shock/scream beats. ⚠️ point *verb*
+turns the body (BACK) — use pose `point`. Listeners always react visibly.
+
+**Blender visual:** Eevee final quality ON (raytraced GI, shadow rays 3, fast GI),
+DOF auto + motion blur 0.5 ON (3D depth), master 720×1280 samples16 jobs4 then
+upscale 1080×1920 lanczos+unsharp crf18. Native 1080p ≈5 hours here — never.
+Vivid grade in post; bright Reyon colours come from grade, not extra filters.
+
+## Thumbnail (Reyon style)
+
+1080×1920. Reyon + best friend big shocked faces (two-shot sticker collage),
+huge Montserrat-900 text top: white, keyword in **sky blue** (#38BDF8).
+Bottom banner in teal: `BRO TRUSTED THE WRONG FRIEND?!` style question.
+Faces cropped ABOVE the burned caption line (61% height) — no caption fragments.
+Saturation ×1.15, sharpness ×1.4. Keep it youthful/bright, not luxury-dark.
+
+## ⚠️ Strike / channel-safety rules (mandatory, every video)
+
+1. **Original renders only** — never download and reuse clips/audio from Xenost,
+   GreenBroRants, zastey, Gorilla Dad or anyone else. Style inspiration only.
+2. **Original music only** — code-generated bed or synth loop. No copyrighted songs.
+   This is the #1 strike cause.
+3. **Thumbnail must show a real moment** from the video. Misleading thumbnails
+   (fake money, fake characters not in video) = policy strike risk.
+4. **No identical re-uploads** — vary script, camera, music, expressions every video
+   (YouTube "reused content" policy). Never copy another channel's script.
+5. **Family-friendly** — no profanity in captions/title/thumbnail, no risky
+   behaviour shown as cool (no stealing/fighting glorified), keep it Roblox-safe.
+6. **One universe per channel** — Reyon videos: Reyon cast/sets/clothing only.
+   Same file on multiple channels risks reused-content flags.
+7. Titles unique per video; no fake claims in title/thumbnail.
+
+## Voice
+
+Reyon channel voice should differ from Zenost/Revost: younger/energetic setting
+(edge `en-US-ChristopherNeural` or user's chosen Reyon voice). User's own
+recording always wins if provided.
+
+## Delivery
+
+Same as shared skill: check = 0 problems → preview sheets looked at → final →
+1080p polished file in Downloads, named `Reyon_<Topic>_1080p.mp4`,
+thumbnail `Reyon_<Topic>_Thumbnail.png`. Report measured loudness + duration.
