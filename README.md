@@ -54,11 +54,17 @@ Then ask the agent for that character's next video.
 
 ```
 skills/
-  zenost-style-video/SKILL.md    family universe (full pipeline + measured data)
-  revost-style-video/SKILL.md    CEO/president office universe
-  reyon-style-video/SKILL.md     friends/hangout universe
-  zeyon-style-video/SKILL.md     college/teacher universe
+  zenost-style-video/SKILL.md    family universe, all 9 family members (full pipeline + measured data)
+  revost-style-video/SKILL.md    CEO/president office universe + town guests
+  reyon-style-video/SKILL.md     friends/hangout universe + town guests
+  zeyon-style-video/SKILL.md     college/teacher universe + town guests
+  town-story-cast/SKILL.md       all 33 general Town Story characters (teacher, mayor,
+                                 doctor, classmates, santa...) as guest/supporting cast
 ```
+
+All 55 engine characters are covered: 22 universe characters across the four
+channel skills + 33 general town characters in `town-story-cast`. Both formats
+(Shorts 9:16 and Long 16:9) are specified in every skill.
 
 Each skill covers: cast & sets, tone, camera angles, SFX/twist sound,
 expression rules (incl. the hop-face and point-verb pitfalls), Blender visual

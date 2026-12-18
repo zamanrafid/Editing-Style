@@ -17,6 +17,13 @@ When the user just says "Zeyon", make the video in this style immediately — no
 | English teacher (pretty lecturer) | `zeyon_english_teacher_pretty` | Kind but sharp |
 | Science teacher (strict) | `zeyon_science_teacher_strict` | Navy coat, rules above all |
 
+## Town guest cast (supporting only)
+
+Any of the 33 general Town Story characters (see the `town-story-cast` skill)
+may appear as college staff/classmates — teacher & principal as staff cameos,
+lunchlady (cafeteria), classmates as crowd leads, doctor (nurse-office gag).
+The two named Zeyon teachers + Zeyon/crush always lead; guests never replace them.
+
 ## Sets (closest engine sets, in order)
 
 - College building/street: `school_front`

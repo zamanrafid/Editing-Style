@@ -31,8 +31,24 @@ Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 L
 
 ## 2. Staging rules (plan.json) — expressions first
 
-Cast for Zenost universe: zenost, zenost_girlfriend (gf), teacher (gf's dad), principal (real owner),
-zenost_mom (mom), zenost_dad/big_brother/little_brother/grandpa/grandma/cat.
+Cast for Zenost universe (all 9 family members + town guests):
+
+| Avatar | Role |
+|---|---|
+| `zenost` | Main character (black tee energy) |
+| `zenost_girlfriend` | Girlfriend, red bob hair |
+| `zenost_dad` | Dad — brown short hair, no glasses/beard |
+| `zenost_mom` | Mom — bun hair, glasses, real boss |
+| `zenost_little_brother` | Small kid brother, chaos |
+| `zenost_big_brother` | Elder brother, messy hair |
+| `zenost_grandpa` | Grandpa, long beard, old stories |
+| `zenost_grandma` | Grandma, slipper energy |
+| `zenost_cat` | Family cat (Zip, orange) |
+| `teacher` | Guest: gf's dad disguised as hotel owner / school teacher |
+| `principal` | Guest: real owner / authority figure |
+
+Any other Town Story character (33 more: mayor, doctor, santa, classmates…)
+can cameo via the `town-story-cast` skill — Zenost always stays the lead.
 
 **Every beat must have movement + a face for every actor on screen:**
 - Set a face at **w0** for *every* character in the beat (speaker + listeners), then re-set at the

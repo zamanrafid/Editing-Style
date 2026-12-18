@@ -17,6 +17,13 @@ When the user just says "Reyon", make the video in this style immediately — no
 | Close friend | `reyon_close_friend` | Calm friend, dry jokes |
 | Girlfriend | `reyon_girlfriend` | Bright, brutally honest |
 
+## Town guest cast (supporting only)
+
+Any of the 33 general Town Story characters (see the `town-story-cast` skill)
+may join the friend group as classmates/cameos — red, kai, remy (selfie kid),
+jax (rival), tess (camera), skye (influencer), teacher/principal as authority bits.
+Reyon + his named friends always lead; guests support the gag, never replace them.
+
 ## Sets (closest engine sets, in order)
 
 - Hangout/cafe street: `school_front`

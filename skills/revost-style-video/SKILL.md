@@ -18,6 +18,13 @@ When the user just says "Revost", make the video in this style immediately — n
 | Secretary | `revost_female_secretary` | Knit sweater, sharp |
 | Chairman grandpa | `revost_grandpa_chairman` | Grandpa chairman, final boss energy |
 
+## Town guest cast (supporting only)
+
+Any of the 33 general Town Story characters (see the `town-story-cast` skill)
+may cameo as outside-office encounters — mayor (city business), principal
+(donor-school gag), doctor, pizza_guy/fogg (deliveries), santa (Christmas episode).
+The Revost family always leads; guests never take the twist away from them.
+
 ## Sets (closest engine sets, in order)
 
 - Office/desk scenes: `map_room` (desk) or `dining_room` (long boardroom table)
