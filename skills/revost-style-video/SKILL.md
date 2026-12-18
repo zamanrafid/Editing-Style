@@ -123,9 +123,11 @@ white, keyword in **gold yellow** (#FFD400). Bottom banner in navy/black (not re
 
 ## Voice
 
-Revost channel voice should differ from Zenost's: use a calmer/deeper setting
-(edge `en-US-GuyNeural` or user's chosen Revost voice in settings) so channels
-don't sound identical. User's own recording always wins if provided.
+Revost channel voice (auto, no user recording needed): set settings before voicing —
+edge `en-GB-OliverNeural` (British male, CEO/president authority), speed 1.0 stately.
+Other channels differ on purpose: Zenost `en-US-AndrewNeural`, Reyon `en-US-EricNeural`,
+Zeyon `en-US-ChristopherNeural`. If an ElevenLabs key is ever added to `keys.env`,
+ElevenLabs becomes the auto default. User's own recording always wins if provided.
 
 ## Formats: Shorts (9:16) AND Long (16:9) — both mandatory
 

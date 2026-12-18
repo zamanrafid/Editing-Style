@@ -27,7 +27,13 @@ Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 L
 - Voice normally: `python make_video.py voice <name> --target 38` with the user's ElevenLabs
   recording at `bounce/clips/<name>/audio/vo_raw.mp3` (always wins over TTS).
   Engine speeds up to 1.25× max and tightens pauses. Target ~4 words/s.
-  No recording? Use settings voice (edge) with speed already in settings.
+- **No recording? Auto-voice per channel (set before running `voice`):** Zenost =
+  `en-US-AndrewNeural` speed 1.1 (warm adult narrator). The user must NOT need to
+  supply voice each time — automatic is the default. (If an ElevenLabs key is ever
+  added to `keys.env`, ElevenLabs generation becomes the auto default instead.)
+  Per-channel voices: Revost `en-GB-OliverNeural` 1.0 · Reyon `en-US-EricNeural` 1.15 ·
+  Zeyon `en-US-ChristopherNeural` 1.15. Set `settings.json` voice block to the
+  channel's voice before voicing, and say which voice was used in delivery.
 
 ## 2. Staging rules (plan.json) — expressions first
 
