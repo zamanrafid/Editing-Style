@@ -128,8 +128,8 @@ sound like the other channels): **Kokoro `am_adam`** (deep male, different TTS e
 entirely; first use downloads ~340MB to `~/.cache/kokoro`, then offline) at speed 1.0.
 Fallback until Kokoro is installed: edge `en-GB-OliverNeural` (British) speed 0.95.
 Set settings (provider+voice+speed) before voicing.
-Other channels differ on purpose: Zenost `en-US-ChristopherNeural` (Alex-style pick), Reyon `en-US-EricNeural`,
-Zeyon `en-US-RogerNeural`. If an ElevenLabs key is ever added to `keys.env`,
+Other channels differ on purpose: Zenost `en-US-RogerNeural` (Alex/Xenost pitch match ≈190Hz), Reyon `en-US-EricNeural`,
+Zeyon `en-US-GuyNeural`. If an ElevenLabs key is ever added to `keys.env`,
 ElevenLabs becomes the auto default **for Zenost only** — Alex's voice
 (`en-US-AndrewNeural` fallback / user's Alex mp3) must NEVER be used on Revost.
 User's own Revost recording always wins if provided.

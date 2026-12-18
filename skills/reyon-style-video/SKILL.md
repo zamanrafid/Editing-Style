@@ -127,8 +127,8 @@ Reyon channel voice (auto, no user recording needed — UNIQUE-locked): set sett
 before voicing — edge `en-US-EricNeural` (young energetic male), speed **1.25** (fastest
 of the four channels; Zenost 1.15, Zeyon 1.05, Revost Kokoro 1.0 — pacing itself differs).
 Other channels differ on
-purpose: Zenost `en-US-ChristopherNeural` (Alex-style), Revost `en-GB-OliverNeural`,
-Zeyon `en-US-RogerNeural`. If an ElevenLabs key is ever added to `keys.env`,
+purpose: Zenost `en-US-RogerNeural` (Alex-style, 190Hz measured), Revost `en-GB-OliverNeural`,
+Zeyon `en-US-GuyNeural`. If an ElevenLabs key is ever added to `keys.env`,
 ElevenLabs becomes the auto default **for Zenost only** — Alex's voice must NEVER be
 used on Reyon. User's own Reyon recording always wins if provided.
 

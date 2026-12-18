@@ -42,8 +42,10 @@ Beating it: add our zoom punch-ins + vignette polish + louder music bed on top o
   recording at `bounce/clips/<name>/audio/vo_raw.mp3` (always wins over TTS).
   Engine speeds up to 1.25× max and tightens pauses. Target ~4 words/s.
 - **No recording? Auto-voice per channel (set before running `voice`):** Zenost =
-  `en-US-ChristopherNeural` speed 1.15 — user-picked as the closest free match to the
-  Alex (ElevenLabs) style (young energetic male). The user must NOT need to
+  `en-US-RogerNeural` speed 1.15 — MEASURED closest free match to Alex/Xenost:
+  Xenost's narrator F0 ≈200Hz, the user's Alex mp3 ≈186Hz, Roger ≈190Hz
+  (Christopher measured only 110Hz — deep news voice, wrong pitch, do not use).
+  The user must NOT need to
   supply voice each time — automatic is the default. (If an ElevenLabs key is ever
   added to `keys.env`, real Alex generation becomes the Zenost auto default instead.)
 - **🎙️ Alex voice = Zenost channel ONLY.** The user's ElevenLabs "Alex" recordings
@@ -52,13 +54,13 @@ Beating it: add our zoom punch-ins + vignette polish + louder music bed on top o
   (elevenlabs.io → Profile → API Keys; paste into keys.env yourself, never in chat).
   With a key: set provider `elevenlabs` ONLY for Zenost videos, restore the channel's
   edge voice for the other three channels. Without a key: Alex mp3 per video if the
-  user supplies one, else Andrew auto-voice — say which was used in delivery.
+  user supplies one, else Roger auto-voice (Alex pitch match) — say which was used.
   **Unique-voice lock (anti-detect):** every channel gets a different provider +
   base voice + speed, so no two channels share a voice fingerprint:
-  Zenost = ElevenLabs Alex (mp3/key) else edge Christopher 1.15 ·
+  Zenost = ElevenLabs Alex (mp3/key) else edge Roger 1.15 (190Hz measured ≈ Alex 186Hz / Xenost 200Hz) ·
   Revost = Kokoro `am_adam` (preferred, different engine entirely) else edge
   `en-GB-OliverNeural` 0.95 (British, slow) · Reyon = edge `en-US-EricNeural` 1.25 ·
-  Zeyon = edge `en-US-RogerNeural` 1.05. Never reuse the same combo on two channels.
+  Zeyon = edge `en-US-GuyNeural` 1.1 (157Hz mid). Never reuse the same combo on two channels.
   Set `settings.json` voice block to the
   channel's voice before voicing, and say which voice was used in delivery.
 
