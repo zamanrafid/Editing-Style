@@ -125,6 +125,23 @@ Zeyon channel voice should differ from Zenost/Revost/Reyon: younger student ener
 (edge `en-US-ChristopherNeural` or user's chosen Zeyon voice). User's own
 recording always wins if provided.
 
+## Formats: Shorts (9:16) AND Long (16:9) — both mandatory
+
+Default Shorts; Long when the user says "long video / 16:9 / full video".
+- **Shorts:** 1080×1920 final (720p master upscale), 35–60s, cuts 1.6–2.4/s,
+  hook <1s, vertical thumbnail (above).
+- **Long:** 1920×1080, 2–6 min (GreenBroRants-style longer episodes OK),
+  cuts 1.0–1.6/s, one-word-rule hook in first 5s, pattern interrupt every
+  15–25s, end screen last 20s dialogue-free.
+  Render: preview `story_render --res 854x480 --samples 8` (make_video preview is
+  vertical-only), master `--res 1280x720 --samples 16 --quality final`, upscale
+  1920:1080 lanczos+unsharp crf18. Landscape = classroom rows side-by-side,
+  xclose on caught/terror faces at reveal words.
+- **Long thumbnail:** 1280×720 — Zeyon/teacher faces left, text right,
+  bottom-right clear (duration badge), green chalkboard style.
+  Description with chapters + pinned question. Loudness -14 LUFS both formats.
+- Naming: `Zeyon_<Topic>_1080p.mp4` / `Zeyon_<Topic>_Long_1080p.mp4`, thumbnails likewise.
+
 ## Delivery
 
 Same as shared skill: check = 0 problems → preview sheets looked at → final →

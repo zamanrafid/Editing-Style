@@ -120,6 +120,22 @@ Reyon channel voice should differ from Zenost/Revost: younger/energetic setting
 (edge `en-US-ChristopherNeural` or user's chosen Reyon voice). User's own
 recording always wins if provided.
 
+## Formats: Shorts (9:16) AND Long (16:9) — both mandatory
+
+Default Shorts; Long when the user says "long video / 16:9 / full video".
+- **Shorts:** 1080×1920 final (720p master upscale), 35–60s, cuts 1.8–2.4/s
+  (Reyon keeps zastey energy), hook <1s, vertical thumbnail (above).
+- **Long:** 1920×1080, 2–5 min, cuts 1.2–1.8/s, tease hook in first 5s,
+  pattern interrupt every 15–25s, end screen last 20s dialogue-free.
+  Render: preview `story_render --res 854x480 --samples 8` (make_video preview is
+  vertical-only), master `--res 1280x720 --samples 16 --quality final`, upscale
+  1920:1080 lanczos+unsharp crf18. Landscape = hangout group shots side-by-side,
+  xclose still on caught/shock faces.
+- **Long thumbnail:** 1280×720 — Reyon/best-friend faces left, text right,
+  bottom-right clear (duration badge), sky-blue/teal Reyon style.
+  Description with chapters + pinned question. Loudness -14 LUFS both formats.
+- Naming: `Reyon_<Topic>_1080p.mp4` / `Reyon_<Topic>_Long_1080p.mp4`, thumbnails likewise.
+
 ## Delivery
 
 Same as shared skill: check = 0 problems → preview sheets looked at → final →

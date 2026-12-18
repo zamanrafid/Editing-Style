@@ -210,6 +210,34 @@ References are frame-grabs: huge character, one-word top text. Our stronger vers
 - Saturation ×1.12, sharpness ×1.4
 - Save to `Downloads\<Name>_Thumbnail.png`; user uploads via YouTube Studio custom thumbnail
 
+## Formats: Shorts (9:16) AND Long video (16:9) — both mandatory
+
+The user publishes in **both** formats. Default is Shorts; make Long when asked
+("long video", "16:9", "full video"). Same story system, different specs:
+
+### Shorts (vertical 1080×1920)
+- Final: 1080×1920 (720p master upscale), 35–60s, cuts 1.6–2.4/s, hook <1s.
+- Thumbnail: 1080×1920 vertical (section 6 recipe). Title ≤100 chars, hook first.
+
+### Long video (landscape 1920×1080)
+- Final: 1920×1080, 2–6 min (script 400–900 words), cuts 1.0–1.6/s —
+  same-room scenes can breathe wider; pattern interrupt every 15–25s.
+- Hook: question/tease in first 5s, title-card moment, then story.
+  End screen last 20s: no critical dialogue there.
+- Render: preview via `story_render --res 854x480 --samples 8` (make_video preview
+  is hard-coded vertical), master `--res 1280x720 --samples 16 --quality final`,
+  upscale `scale=1920:1080:flags=lanczos,unsharp…` crf18. Same segment-retry rules.
+- Camera: landscape fits 2–3 people side-by-side — use medium/wide group shots more,
+  still xclose on twist faces. Captions land lower-third automatically.
+- Thumbnail: **1280×720 landscape** — faces left third, big text right two-thirds,
+  keep bottom-right corner clear (duration badge), same fonts/banner style.
+- Description: chapters (00:00 timestamps), pinned-comment hook question.
+- Loudness: -14 LUFS both formats (YouTube normalises anyway).
+
+### Naming (all formats)
+`<Character>_<Topic>_1080p.mp4` Shorts · `<Character>_<Topic>_Long_1080p.mp4` long ·
+thumbnails `<Character>_<Topic>_Thumbnail.png` / `<Character>_<Topic>_Long_Thumbnail.png`.
+
 ## 7. Delivery checklist
 
 - [ ] check = 0 problems, preview sheets looked at by me (faces correct per beat, nobody cropped)

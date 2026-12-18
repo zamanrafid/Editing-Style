@@ -120,6 +120,23 @@ Revost channel voice should differ from Zenost's: use a calmer/deeper setting
 (edge `en-US-GuyNeural` or user's chosen Revost voice in settings) so channels
 don't sound identical. User's own recording always wins if provided.
 
+## Formats: Shorts (9:16) AND Long (16:9) — both mandatory
+
+Default Shorts; Long when the user says "long video / 16:9 / full video".
+- **Shorts:** 1080×1920 final (720p master upscale), 35–60s, cuts 1.6–2.4/s,
+  hook <1s, vertical thumbnail (above).
+- **Long:** 1920×1080, 3–8 min (CEO stories can run longer), cuts 1.0–1.6/s,
+  tease-question hook in first 5s, pattern interrupt every 15–25s,
+  end screen last 20s with no critical dialogue.
+  Render: preview `story_render --res 854x480 --samples 8` (make_video preview is
+  vertical-only), master `--res 1280x720 --samples 16 --quality final`, upscale
+  1920:1080 lanczos+unsharp crf18. Landscape fits PA+CEO+President side-by-side —
+  use group mediums/wides, xclose still on twist faces.
+- **Long thumbnail:** 1280×720 — faces left, text right, bottom-right clear
+  (duration badge), navy/gold Revost style. Description with chapters + pinned question.
+- Loudness -14 LUFS both formats. Naming: `Revost_<Topic>_1080p.mp4` /
+  `Revost_<Topic>_Long_1080p.mp4`, thumbnails likewise.
+
 ## Delivery
 
 Same as shared skill: check = 0 problems → preview sheets looked at → final →
