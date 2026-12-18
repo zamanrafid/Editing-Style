@@ -53,8 +53,13 @@ Beating it: add our zoom punch-ins + vignette polish + louder music bed on top o
   With a key: set provider `elevenlabs` ONLY for Zenost videos, restore the channel's
   edge voice for the other three channels. Without a key: Alex mp3 per video if the
   user supplies one, else Andrew auto-voice — say which was used in delivery.
-  Per-channel voices: Revost `en-GB-OliverNeural` 1.0 · Reyon `en-US-EricNeural` 1.15 ·
-  Zeyon `en-US-RogerNeural` 1.15. Set `settings.json` voice block to the
+  **Unique-voice lock (anti-detect):** every channel gets a different provider +
+  base voice + speed, so no two channels share a voice fingerprint:
+  Zenost = ElevenLabs Alex (mp3/key) else edge Christopher 1.15 ·
+  Revost = Kokoro `am_adam` (preferred, different engine entirely) else edge
+  `en-GB-OliverNeural` 0.95 (British, slow) · Reyon = edge `en-US-EricNeural` 1.25 ·
+  Zeyon = edge `en-US-RogerNeural` 1.05. Never reuse the same combo on two channels.
+  Set `settings.json` voice block to the
   channel's voice before voicing, and say which voice was used in delivery.
 
 ## 2. Staging rules (plan.json) — expressions first

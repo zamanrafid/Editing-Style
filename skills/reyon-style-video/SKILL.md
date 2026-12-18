@@ -123,8 +123,10 @@ Saturation ×1.15, sharpness ×1.4. Keep it youthful/bright, not luxury-dark.
 
 ## Voice
 
-Reyon channel voice (auto, no user recording needed): set settings before voicing —
-edge `en-US-EricNeural` (young energetic male), speed 1.15. Other channels differ on
+Reyon channel voice (auto, no user recording needed — UNIQUE-locked): set settings
+before voicing — edge `en-US-EricNeural` (young energetic male), speed **1.25** (fastest
+of the four channels; Zenost 1.15, Zeyon 1.05, Revost Kokoro 1.0 — pacing itself differs).
+Other channels differ on
 purpose: Zenost `en-US-ChristopherNeural` (Alex-style), Revost `en-GB-OliverNeural`,
 Zeyon `en-US-RogerNeural`. If an ElevenLabs key is ever added to `keys.env`,
 ElevenLabs becomes the auto default **for Zenost only** — Alex's voice must NEVER be
