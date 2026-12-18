@@ -125,7 +125,8 @@ white, keyword in **gold yellow** (#FFD400). Bottom banner in navy/black (not re
 
 Revost channel voice (auto, no user recording needed — UNIQUE-locked so it can never
 sound like the other channels): **Kokoro `am_adam`** (deep male, different TTS engine
-entirely; first use downloads ~340MB to `~/.cache/kokoro`, then offline) at speed 1.0.
+entirely; model already installed on this PC for Python 3.12 — run the voice step
+with `py -3.12 make_video.py voice ...` for Revost videos) at speed 1.0.
 Fallback until Kokoro is installed: edge `en-GB-OliverNeural` (British) speed 0.95.
 Set settings (provider+voice+speed) before voicing.
 Other channels differ on purpose: Zenost `en-US-RogerNeural` (Alex/Xenost pitch match ≈190Hz), Reyon `en-US-EricNeural`,
