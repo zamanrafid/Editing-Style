@@ -73,6 +73,7 @@ Cast for Zenost universe (all 9 family members + town guests):
 | `zenost_grandpa` | Grandpa, long beard, old stories |
 | `zenost_grandma` | Grandma, slipper energy |
 | `zenost_cat` | Family cat (Zip, orange) |
+| `ivy` | **Zenost's best friend (from 2026-12-19)** — teal hoodie classmate girl; use Ivy for every "best friend" beat/call in Zenost videos |
 | `teacher` | Guest: gf's dad disguised as hotel owner / school teacher |
 | `principal` | Guest: real owner / authority figure |
 
