@@ -15,6 +15,24 @@ Just say the name (e.g. *"Revost video banao"*) and the matching skill drives th
 edit — script staging, expressions, camera angles, SFX, twist sound, Blender render,
 polish and thumbnail. Universes are never mixed in one video.
 
+## 🎙️ Universal voice lock (2026-12-19)
+
+One exact voice for **all four channels** — `assets/voice-reference/voice-preview.mp3`
+(user-supplied `Downloads/voice-preview.mp3`; 7.36s, 32kHz mono MP3, SHA256
+`E25D669B55ACE3C9CCCF8CB8113FA11997E484122180CEA682291F870654B4AF`).
+Measured: median F0 ≈190.5Hz, mean ≈189.8Hz (p25 150.9 / p75 219.2Hz),
+-19.23 LUFS integrated, -2.08 dBTP, LRA 1.8. Closest measured free TTS match:
+edge `en-US-RogerNeural` (≈190Hz). This supersedes the old unique-voice-per-channel
+lock (Kokoro `am_adam` / Oliver / Eric / Guy / Alex-only-Zenost are retired).
+Channels now differ by pacing only:
+
+| Channel | Voice | Speed |
+|---|---|---|
+| Reyon | universal reference voice (≈190.5Hz) | 1.25 |
+| Zenost | universal reference voice (≈190.5Hz) | 1.15 |
+| Zeyon | universal reference voice (≈190.5Hz) | 1.1 |
+| Revost | universal reference voice (≈190.5Hz) | 1.0 |
+
 ## Style targets (measured from reference channels)
 
 | Reference | Cuts/sec | Narration | Loudness |
@@ -53,6 +71,8 @@ Then ask the agent for that character's next video.
 ## Layout
 
 ```
+assets/
+  voice-reference/voice-preview.mp3   universal 4-channel voice reference (locked 2026-12-19)
 skills/
   zenost-style-video/SKILL.md    family universe, all 9 family members (full pipeline + measured data)
   revost-style-video/SKILL.md    CEO/president office universe + town guests

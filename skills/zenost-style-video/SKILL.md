@@ -38,31 +38,25 @@ Beating it: add our zoom punch-ins + vignette polish + louder music bed on top o
 
 - User script: use word for word. One clear sentence = one beat.
 - Length: 40–60s of narration is ideal.
-- Voice normally: `python make_video.py voice <name> --target 38` with the user's ElevenLabs
-  recording at `bounce/clips/<name>/audio/vo_raw.mp3` (always wins over TTS).
+- Voice normally: `python make_video.py voice <name> --target 38`.
   Engine speeds up to 1.25× max and tightens pauses. Target ~4 words/s.
-- **No recording? Auto-voice per channel (set before running `voice`):** Zenost =
-  `en-US-RogerNeural` speed 1.15 — MEASURED closest free match to Alex/Xenost:
-  Xenost's narrator F0 ≈200Hz, the user's Alex mp3 ≈186Hz, Roger ≈190Hz
-  (Christopher measured only 110Hz — deep news voice, wrong pitch, do not use).
-  The user must NOT need to
-  supply voice each time — automatic is the default. (If an ElevenLabs key is ever
-  added to `keys.env`, real Alex generation becomes the Zenost auto default instead.)
-- **🎙️ Alex voice = Zenost channel ONLY.** The user's ElevenLabs "Alex" recordings
-  (vo_raw.mp3) are exclusive to Zenost videos — never reuse Alex for Revost/Reyon/Zeyon.
-  Alex cannot be auto-generated without an ElevenLabs API key in `keys.env`
-  (elevenlabs.io → Profile → API Keys; paste into keys.env yourself, never in chat).
-  With a key: set provider `elevenlabs` ONLY for Zenost videos, restore the channel's
-  edge voice for the other three channels. Without a key: Alex mp3 per video if the
-  user supplies one, else Roger auto-voice (Alex pitch match) — say which was used.
-  **Unique-voice lock (anti-detect):** every channel gets a different provider +
-  base voice + speed, so no two channels share a voice fingerprint:
-  Zenost = ElevenLabs Alex (mp3/key) else edge Roger 1.15 (190Hz measured ≈ Alex 186Hz / Xenost 200Hz) ·
-  Revost = Kokoro `am_adam` (preferred, different engine entirely) else edge
-  `en-GB-OliverNeural` 0.95 (British, slow) · Reyon = edge `en-US-EricNeural` 1.25 ·
-  Zeyon = edge `en-US-GuyNeural` 1.1 (157Hz mid). Never reuse the same combo on two channels.
-  Set `settings.json` voice block to the
-  channel's voice before voicing, and say which voice was used in delivery.
+- **🎙️ UNIVERSAL VOICE LOCK (2026-12-19 — supersedes the old unique-voice lock):**
+  the exact reference voice in `assets/voice-reference/voice-preview.mp3`
+  (user-supplied `Downloads/voice-preview.mp3`; 7.36s, 32kHz mono MP3, SHA256
+  `E25D669B55ACE3C9CCCF8CB8113FA11997E484122180CEA682291F870654B4AF`) is the voice
+  for **ALL FOUR channels** — Zenost, Revost, Reyon and Zeyon use this same voice.
+  Measured from that file: median F0 ≈190.5Hz, mean ≈189.8Hz (p25 150.9 / p75 219.2Hz),
+  integrated loudness -19.23 LUFS, true peak -2.08 dBTP, LRA 1.8. Closest measured
+  free TTS match is edge `en-US-RogerNeural` (≈190Hz; the user's Alex mp3 ≈186Hz,
+  Xenost ≈200Hz, Christopher 110Hz is wrong pitch — never use).
+  Zenost speed = **1.15**. Channels now differ by pacing only: Reyon 1.25 (fastest),
+  Zenost 1.15, Zeyon 1.1, Revost 1.0 (slowest).
+  The user must NOT need to supply voice each time — automatic is the default, at
+  this locked pitch. A user recording at `bounce/clips/<name>/audio/vo_raw.mp3`, if
+  supplied, always wins over TTS. Retired (do not use unless the user re-opens):
+  Kokoro `am_adam`, `en-GB-OliverNeural`, `en-US-EricNeural`, `en-US-GuyNeural`,
+  and ElevenLabs-Alex-as-Zenost-only. Set the `settings.json` voice block to this
+  locked voice + the Zenost speed before voicing, and say which voice was used.
 
 ## 2. Staging rules (plan.json) — expressions first
 

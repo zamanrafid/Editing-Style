@@ -123,14 +123,21 @@ Saturation ×1.15, sharpness ×1.4. Keep it youthful/bright, not luxury-dark.
 
 ## Voice
 
-Reyon channel voice (auto, no user recording needed — UNIQUE-locked): set settings
-before voicing — edge `en-US-EricNeural` (young energetic male), speed **1.25** (fastest
-of the four channels; Zenost 1.15, Zeyon 1.05, Revost Kokoro 1.0 — pacing itself differs).
-Other channels differ on
-purpose: Zenost `en-US-RogerNeural` (Alex-style, 190Hz measured), Revost `en-GB-OliverNeural`,
-Zeyon `en-US-GuyNeural`. If an ElevenLabs key is ever added to `keys.env`,
-ElevenLabs becomes the auto default **for Zenost only** — Alex's voice must NEVER be
-used on Reyon. User's own Reyon recording always wins if provided.
+**🎙️ UNIVERSAL VOICE LOCK (2026-12-19 — supersedes the old unique-voice lock):**
+the exact reference voice in `assets/voice-reference/voice-preview.mp3`
+(user-supplied `Downloads/voice-preview.mp3`; 7.36s, 32kHz mono MP3, SHA256
+`E25D669B55ACE3C9CCCF8CB8113FA11997E484122180CEA682291F870654B4AF`) is the voice
+for **ALL FOUR channels** — Zenost, Revost, Reyon and Zeyon use this same voice.
+Measured from that file: median F0 ≈190.5Hz, mean ≈189.8Hz (p25 150.9 / p75 219.2Hz),
+integrated loudness -19.23 LUFS, true peak -2.08 dBTP, LRA 1.8. Closest measured
+free TTS match is edge `en-US-RogerNeural` (≈190Hz; Alex mp3 ≈186Hz, Xenost ≈200Hz).
+Reyon speed = **1.25** (fastest of the four). Channels now differ by pacing only:
+Reyon 1.25, Zenost 1.15, Zeyon 1.1, Revost 1.0 (slowest).
+Auto-voice is the default (no user recording needed); user's own Reyon recording
+always wins if provided. Retired (do not use unless the user re-opens): Kokoro
+`am_adam`, `en-GB-OliverNeural`, `en-US-EricNeural`, `en-US-GuyNeural`, and
+ElevenLabs-Alex-as-Zenost-only. Set settings before voicing to this locked voice
+at speed 1.25, and say which voice was used.
 
 ## Formats: Shorts (9:16) AND Long (16:9) — both mandatory
 

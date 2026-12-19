@@ -123,17 +123,21 @@ white, keyword in **gold yellow** (#FFD400). Bottom banner in navy/black (not re
 
 ## Voice
 
-Revost channel voice (auto, no user recording needed — UNIQUE-locked so it can never
-sound like the other channels): **Kokoro `am_adam`** (deep male, different TTS engine
-entirely; model already installed on this PC for Python 3.12 — run the voice step
-with `py -3.12 make_video.py voice ...` for Revost videos) at speed 1.0.
-Fallback until Kokoro is installed: edge `en-GB-OliverNeural` (British) speed 0.95.
-Set settings (provider+voice+speed) before voicing.
-Other channels differ on purpose: Zenost `en-US-RogerNeural` (Alex/Xenost pitch match ≈190Hz), Reyon `en-US-EricNeural`,
-Zeyon `en-US-GuyNeural`. If an ElevenLabs key is ever added to `keys.env`,
-ElevenLabs becomes the auto default **for Zenost only** — Alex's voice
-(`en-US-AndrewNeural` fallback / user's Alex mp3) must NEVER be used on Revost.
-User's own Revost recording always wins if provided.
+**🎙️ UNIVERSAL VOICE LOCK (2026-12-19 — supersedes the old unique-voice lock):**
+the exact reference voice in `assets/voice-reference/voice-preview.mp3`
+(user-supplied `Downloads/voice-preview.mp3`; 7.36s, 32kHz mono MP3, SHA256
+`E25D669B55ACE3C9CCCF8CB8113FA11997E484122180CEA682291F870654B4AF`) is the voice
+for **ALL FOUR channels** — Zenost, Revost, Reyon and Zeyon use this same voice.
+Measured from that file: median F0 ≈190.5Hz, mean ≈189.8Hz (p25 150.9 / p75 219.2Hz),
+integrated loudness -19.23 LUFS, true peak -2.08 dBTP, LRA 1.8. Closest measured
+free TTS match is edge `en-US-RogerNeural` (≈190Hz; Alex mp3 ≈186Hz, Xenost ≈200Hz).
+Revost speed = **1.0** (slowest of the four). Channels now differ by pacing only:
+Reyon 1.25 (fastest), Zenost 1.15, Zeyon 1.1, Revost 1.0.
+Auto-voice is the default (no user recording needed); a user's own Revost recording
+always wins if provided. Retired (do not use unless the user re-opens): Kokoro
+`am_adam`, `en-GB-OliverNeural`, `en-US-EricNeural`, `en-US-GuyNeural`, and
+ElevenLabs-Alex-as-Zenost-only. Set settings (provider+voice+speed) to this locked
+voice at speed 1.0 before voicing, and say which voice was used.
 
 ## Formats: Shorts (9:16) AND Long (16:9) — both mandatory
 
