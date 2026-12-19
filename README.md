@@ -41,6 +41,7 @@ Channels now differ by pacing only:
 | GreenBroRants | 1.25 | 3.8 words/s | -17.0 LUFS |
 | zastey-44 | 2.37 | 4.1 words/s | -16.1 LUFS |
 | GorillaDadoffical | 1.58 | 3.0 words/s | -13.4 LUFS |
+| Xenost "weakest dad" (vdtc97lbbNI) | 0.74 hard cuts/s (45/60.5s) | 4.73 words/s, F0 ≈200Hz | -13.23 LUFS |
 
 House style: cut every 0.7–2s on the action word, big close-up expressions
 (blocky faces: furious / terror / scream / sus / smug), twist boom sound

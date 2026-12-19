@@ -17,15 +17,64 @@ house style. Talk to the user like a beginner: short friendly lines, do the work
 | GreenBroRants | "One Awake" | 156s | 1.25/s | 3.8 words/s | -17.0 LUFS |
 | zastey-44 | "STRONGEST person" | 50s | **2.37/s** (fastest cuts) | 4.1 words/s | -16.1 LUFS |
 | GorillaDadoffical | "my WIFE controls my muscles!" | 93s | 1.58/s | 3.0 words/s | -13.4 LUFS |
+| Xenost | "my DAD is the weakest man alive!" (vdtc97lbbNI, measured 2026-12-20) | 60.5s | **45 hard scene cuts (0.74/s)** + in-scene cuts | **4.73 words/s** (286 words, auto-captions), narrator median F0 **200Hz** | **-13.23 LUFS**, TP +0.08 (hot), LRA 3.2 |
 
 Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 LUFS, music always audible.**
+
+## 🎬 Reference edit lock — measured from the Xenost dad video (2026-12-20, mandatory)
+
+"The edit must look like this" (user, on vdtc97lbbNI). Measured craft — copy the
+technique, never the footage/script/audio itself:
+
+- **Place changes constantly:** street → bedroom → park → gym → zoo in 60s. Our v1
+  pregnancy video failed this: 18/18 beats in one bedroom = only **7 hard cuts in
+  30s** vs the reference's 45 in 60s. **Rule: ≥2 sets per video, and the place must
+  change at least once mid-video even if the story stays in one house** (bedroom →
+  driveway/hall counts). Verify with ffmpeg scdet (`gt(scene,0.35)`): target
+  **≥0.7 hard cuts/s** on the final file.
+- **Characters fill the frame:** mostly full-body/medium action framing outdoors,
+  faces readable. Never open on a distant wide where people are tiny for >1s —
+  hook = medium follow on the moving character from frame 1.
+- **Action per word, not talking heads:** falls, flexing, running, growing/shrinking
+  per word, signs held to camera ("HELLO!", "SAY IT AGAIN!"), props carried (book,
+  banana). Every beat needs motion + a gag/entrance/transformation, not just faces.
+- **Escalation finale:** intro = 1-2 people, finale = crowd/giant (100 monkeys,
+  gorilla dad). Our finale must be visibly bigger than the intro.
+- **Narration 4.7 wps is the ceiling;** engine TTS tops out ~4.1 wps at speed cap
+  1.25 --target (113 words → 27.7s). Always voice with `--target <words/4.2>` and
+  report the achieved wps honestly.
+- **Loudness -13.2 LUFS, hot peaks allowed** (ref TP +0.08). Our -13.5 clamp is fine;
+  do not over-compress the life out of it.
+- **Music bed must be a real generated loop** (`audio/music.wav`, code-made, 122 BPM
+  pattern in gen_music style) at --music-db 12. The engine synth bed alone rendered
+  at -44 dB RMS = inaudible in v1 — that is a fail. Check the render log line
+  `bed_rms_db` and the preview stats before final.
+
+### Pitfalls learned on the pregnancy-test video (v1 → v2, do not repeat)
+
+- **Every beat needs a shot at `at: 0`** — otherwise the engine reuses the previous
+  camera on the new staging and you get back-of-head shots (v1 beat 8).
+- **No `prop:<box>` close shots** — camera ends up inside the character (flat red
+  frames). Show held items with a **medium shot on the holder**; a `props` box also
+  triggers placeholder warnings. Small held items read badly: use the biggest
+  hand item available and get faces/reactions to carry the beat.
+- **`xclose` on most characters = camera inside the head/torso.** Default to
+  `medium`; reserve one `close` for the climax reveal only.
+- **Wide group shots in `bedroom` put furniture between lens and actors** (mom
+  behind the desk = blank/flat frames). Keep actors off furniture lanes, verify in
+  preview sheets at the actual key-word frames, and keep people ≥4.2 studs apart.
+- **Group `medium` over a >14-stud spread puts cameras inside walls** (driveway
+  house wall blank frames). Tighten the group or shoot a single subject.
+- **`look`/`walk` turns can flip a character to BACK** on the next shot — re-check
+  after any turn/walk gag; `check` must be 0 problems AND preview must have
+  0 empty frames before the final render.
 
 ## Xenost copy checklist (beat the original, don't just copy it)
 
 Measured from Xenost's "can't feel pain" + banana videos — copy the *craft*, never the footage/script:
 - [ ] Twist word lands with boom+growl hit AND face/zoom cut on that exact word
 - [ ] Physical gag per beat (fall, crash, chase, prop drop) — no talking-only beats
-- [ ] Scene/angle changes every 1–2s (our punch-zoom recut keeps 2+ cuts/s in one room)
+- [ ] Scene/angle changes every 1–2s AND at least one real place change mid-video (see Reference edit lock below — one-room videos measure as ~0.25 hard cuts/s and feel static)
 - [ ] Escalation: finale bigger than intro (more people, bigger faces, crowd)
 - [ ] Narration as fast as engine allows (target 38s per ~160 words; Xenost ~5wps is the ceiling to chase)
 - [ ] One-word captions pop word-by-word (engine default) — never sentence blocks
@@ -289,6 +338,9 @@ thumbnails `<Character>_<Topic>_Thumbnail.png` / `<Character>_<Topic>_Long_Thumb
 - [ ] check = 0 problems, preview sheets looked at by me (faces correct per beat, nobody cropped)
 - [ ] Final file 1080×1920, ~40–60s, loudness ≈ -13.5 LUFS measured with ffprobe/loudnorm
 - [ ] Twist hits land on reveal words (timings.json), music audible under voice
+- [ ] **Reference lock measured on the final file:** ffmpeg scdet hard cuts ≥0.7/s,
+      ≥2 different sets used, `audio/music.wav` present (not synth fallback),
+      narration wps reported (target ≥4.0, ceiling ~4.7)
 - [ ] Thumbnail viewed by me, no caption fragments, no cut-off faces/text
 - [ ] Tell user exactly: file path, duration, and that voice/music balance should be ear-checked
 - [ ] Honest limits: characters are engine puppets (no lip-sync beyond captions),

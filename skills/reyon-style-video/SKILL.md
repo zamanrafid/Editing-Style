@@ -75,6 +75,18 @@ action word, transformation/reaction exactly on the trigger word, never after.
 
 ## Camera / SFX / Expression / Blender visual (mandatory, best practice)
 
+**🎬 Reference edit lock (measured from Xenost "my DAD is the weakest man alive!"
+vdtc97lbbNI, 2026-12-20 — full rules in the zenost-style-video skill, mandatory here too):**
+60.5s video = **45 hard scene cuts (0.74/s)**, 286 words = **4.73 wps**, narrator F0
+≈200Hz, **-13.23 LUFS** hot peaks. Copy the craft, never footage/audio/script.
+Non-negotiables: ≥2 sets with a mid-video place change (a one-room video measures
+~0.25 hard cuts/s and feels static); characters fill the frame (no distant wide
+hook >1s); action/gag/entrance per beat, finale bigger than intro; real generated
+`audio/music.wav` at --music-db 12 (engine synth bed alone = inaudible, a fail);
+every beat needs a shot at `at: 0`; no `prop:` close shots (camera inside the
+actor); `medium` framing by default, `xclose` only for the climax reveal; verify
+on the final file with ffmpeg scdet (≥0.7 hard cuts/s) + preview 0 empty frames.
+
 **Camera angles:** 2–3 shots per beat, never same az/size twice in a row. Trust-me disaster
 reveals = xclose on Reyon's/best friend's face at the reveal word, girlfriend reaction
 cut from the opposite az, hangout wides = `high` angle group shots, runs = follow shots.
