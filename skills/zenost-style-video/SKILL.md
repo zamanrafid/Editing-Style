@@ -74,6 +74,20 @@ technique, never the footage/script/audio itself:
   captions stay in sync, remix stems (voice EQ/comp + soft pad @0.09 + twist @0.65)
   and mux into the polished video — no re-render needed. Exact clone needs an
   ElevenLabs key in `keys.env` (user pastes it, never in chat).
+  **Update (2026-12-21): the preview IS the user's personal voice** (user-confirmed;
+  same file already in `assets/voice-reference/voice-preview.mp3`). The key the
+  user supplied authenticates but is scoped to TTS only (`voices_read`/`user_read`
+  missing → voice list returns 401), so the clone's voice_id cannot be fetched.
+  Tested on the preview text ("Hi, it's me... stuck in traffic", 27 words):
+  preview = 7.36s, F0 median 190.5Hz, centroid 936. Edge candidates: Roger 149Hz/
+  12.3s, Andrew 136Hz, Guy 158Hz. ElevenLabs premades: **Charlie
+  (`IKne3meq5aSn9XLyUdCD`) closest — 213Hz median, centroid 877** (Liam 113Hz,
+  Adam 126Hz, Antoni 157Hz). Ship Charlie (speed 1.2, stability 0.45, similarity
+  0.8) via `audio/vo_raw.mp3` + vo_prep tidy to the same total duration so burned
+  captions stay synced, remix stems, mux — no re-render. For the EXACT personal
+  clone, ask the user for the voice_id from their ElevenLabs dashboard (Voice
+  Library → his clone → copy ID) or a key with `voices_read`; never commit the
+  key itself to any repo.
 - **Whoosh on every beat start** in plan sfx (cut energy), twist boom+growl on
   every reveal word on top.
 - **Third reference (2BwIpT8956I, teacher-mic): location-hopping + prop closeups is
