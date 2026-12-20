@@ -65,6 +65,15 @@ technique, never the footage/script/audio itself:
   `timings.json` times by 1/1.15 before rendering (135 words: 35.8s→31.1s = 4.34 wps).
   Keep the locked Roger pitch (user's own preview voice ≈190Hz); reference
   narrators measure 200-210Hz — report the gap, don't swap to a deep wrong voice.
+  **Correction (2026-12-21, measured on the preview text itself):** clean Roger
+  speech measures F0 median ≈149Hz (the old "190Hz" claim came from shouted lines
+  in mixed audio). User's `voice-preview.mp3` measures median 190.5Hz / mean 189.8,
+  centroid 936, 27 words in 7.36s — no free Edge voice matches it (tested 8 male
+  voices: Roger closest centroid). Closest available match: rubberband pitch
+  ×1.26 on Roger (full-narration median 180→187Hz), keep duration so burned
+  captions stay in sync, remix stems (voice EQ/comp + soft pad @0.09 + twist @0.65)
+  and mux into the polished video — no re-render needed. Exact clone needs an
+  ElevenLabs key in `keys.env` (user pastes it, never in chat).
 - **Whoosh on every beat start** in plan sfx (cut energy), twist boom+growl on
   every reveal word on top.
 - **Third reference (2BwIpT8956I, teacher-mic): location-hopping + prop closeups is
