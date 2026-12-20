@@ -185,6 +185,12 @@ synthesised 0.8s hit, placed at every reveal word with a 0.2s riser before it:
 - Sub punch: sine sweep 115→37Hz, `exp(-t*5.2)` decay, gain 1.25 (scaled ×0.3 overall to avoid clipping).
   **User correction (2026-12-20): ×0.3 read as boomy/thumpy on the pregnancy video — ship at ×0.17
   with riser ×0.7. Boom should punch under the voice, never mask the next word.**
+  User correction 2 (same day): post-hoc `atempo` on the voice sounds worse than a
+  slower clean take — prefer a fresh native-prosody regen (edge speed 1.22,
+  `--target` near the tidy duration so engine speedup ≤1.15) at 3.6-3.8 wps over an
+  atempo-stretched 4.3 wps. Polish chain for narration clarity: highpass 75Hz,
+  mud -2dB @180Hz, presence +3dB @3.2kHz, compressor 3:1 from -18dB, then loudnorm.
+  Twist hit shipped at ×0.12 / riser ×0.5 after the ×0.3→×0.17 steps still read boomy.
 - Crack: high-passed noise burst `exp(-t*48)` + click sweep 1400→280Hz — the sharp transient
 - Growl: sawtooth pitch drop 230→68Hz, tanh soft-clip, `exp(-t*4.2)`, gain 0.38
 - Minor stab: triangle stack 165+233+330Hz, `exp(-t*8)`, gain 0.13
