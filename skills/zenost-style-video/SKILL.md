@@ -182,7 +182,9 @@ Continuous music + hits on twists + whooshes on cuts. Engine gives footsteps/fol
 
 **Twist hit recipe** (from Xenost banana/pain videos: 49Hz sub thump + sharp crack + growl):
 synthesised 0.8s hit, placed at every reveal word with a 0.2s riser before it:
-- Sub punch: sine sweep 115→37Hz, `exp(-t*5.2)` decay, gain 1.25 (scaled ×0.3 overall to avoid clipping)
+- Sub punch: sine sweep 115→37Hz, `exp(-t*5.2)` decay, gain 1.25 (scaled ×0.3 overall to avoid clipping).
+  **User correction (2026-12-20): ×0.3 read as boomy/thumpy on the pregnancy video — ship at ×0.17
+  with riser ×0.7. Boom should punch under the voice, never mask the next word.**
 - Crack: high-passed noise burst `exp(-t*48)` + click sweep 1400→280Hz — the sharp transient
 - Growl: sawtooth pitch drop 230→68Hz, tanh soft-clip, `exp(-t*4.2)`, gain 0.38
 - Minor stab: triangle stack 165+233+330Hz, `exp(-t*8)`, gain 0.13
