@@ -19,6 +19,7 @@ house style. Talk to the user like a beginner: short friendly lines, do the work
 | GorillaDadoffical | "my WIFE controls my muscles!" | 93s | 1.58/s | 3.0 words/s | -13.4 LUFS |
 | Xenost | "my DAD is the weakest man alive!" (vdtc97lbbNI, measured 2026-12-20) | 60.5s | **45 hard scene cuts (0.74/s)** + in-scene cuts | **4.73 words/s** (286 words, auto-captions), narrator median F0 **200Hz** | **-13.23 LUFS**, TP +0.08 (hot), LRA 3.2 |
 | Xenost | "A fake cop called my GRANDMA!" (A_YlyvnhLA0, measured 2026-12-20) | 49.6s | 30 hard cuts (0.60/s @0.35) — drastic reframing in ONE room | **5.06 words/s** (251 words), F0 ≈210Hz | -14.02 LUFS, TP +1.31 |
+| Xenost | "teacher mic ON" (2BwIpT8956I, measured 2026-12-20) | 39s | **40 hard cuts (1.03/s @0.35)**, 54 @0.2 | fast, F0 — | -12.86 LUFS, TP +0.21 |
 
 Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 LUFS, music always audible.**
 
@@ -66,6 +67,19 @@ technique, never the footage/script/audio itself:
   narrators measure 200-210Hz — report the gap, don't swap to a deep wrong voice.
 - **Whoosh on every beat start** in plan sfx (cut energy), twist boom+growl on
   every reveal word on top.
+- **Third reference (2BwIpT8956I, teacher-mic): location-hopping + prop closeups is
+  the visual signature.** Classroom → exterior → office → bathroom → hallway/stairs
+  in 39s, with extreme insert closeups (mic pack, phone, book stacks) and readable
+  signs. Our house-story equivalent: bedroom → driveway wide establishing →
+  kitchen/dining (cafeteria set dressed as kitchen) → driveway finale. **Never
+  shoot every beat front-on:** rotate camera az ±20-40 and height ground/high/chest
+  per beat; in furniture rooms (bedroom/cafeteria) keep az ≤20 or the desk/table
+  ends up between lens and actor (head-only framing — check tool passes it, preview
+  sheet catches it). Relatable, named places beat abstract sets every time.
+- **BG music must sit UNDER the voice:** user flagged the drum loop as "too loud"
+  even at -14dB under voice. Ship a soft pad-only loop (no kick/hats/busy bass,
+  RMS ≈0.16 ceiling 0.5) at --music-db 18, twist track at 0.65 in the polish mix.
+  Voice upfront, music felt not heard.
 - **Loudness -13.2 LUFS, hot peaks allowed** (ref TP +0.08). Our -13.5 clamp is fine;
   do not over-compress the life out of it.
 - **Music bed must be a real generated loop** (`audio/music.wav`, code-made, 122 BPM
