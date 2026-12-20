@@ -86,6 +86,7 @@ hook >1s); action/gag/entrance per beat, finale bigger than intro; real generate
 every beat needs a shot at `at: 0`; no `prop:` close shots (camera inside the
 actor); `medium` framing by default, `xclose` only for the climax reveal; verify
 on the final file with ffmpeg scdet (≥0.7 hard cuts/s) + preview 0 empty frames.
+Second reference A_YlyvnhLA0 (grandma, 5.06 wps, F0~210Hz): captions are TOP-center (engine word style base=0.09), cuts are drastic reframing (close<->medium<->top-down) even in one room; if voice lands <4.2 wps, atempo the voice stem 1.15x and scale timings.json. See zenost skill lock.
 
 **Camera angles:** 2–3 shots per beat, never same az/size twice in a row. Trust-me disaster
 reveals = xclose on Reyon's/best friend's face at the reveal word, girlfriend reaction

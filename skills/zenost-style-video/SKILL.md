@@ -18,6 +18,7 @@ house style. Talk to the user like a beginner: short friendly lines, do the work
 | zastey-44 | "STRONGEST person" | 50s | **2.37/s** (fastest cuts) | 4.1 words/s | -16.1 LUFS |
 | GorillaDadoffical | "my WIFE controls my muscles!" | 93s | 1.58/s | 3.0 words/s | -13.4 LUFS |
 | Xenost | "my DAD is the weakest man alive!" (vdtc97lbbNI, measured 2026-12-20) | 60.5s | **45 hard scene cuts (0.74/s)** + in-scene cuts | **4.73 words/s** (286 words, auto-captions), narrator median F0 **200Hz** | **-13.23 LUFS**, TP +0.08 (hot), LRA 3.2 |
+| Xenost | "A fake cop called my GRANDMA!" (A_YlyvnhLA0, measured 2026-12-20) | 49.6s | 30 hard cuts (0.60/s @0.35) — drastic reframing in ONE room | **5.06 words/s** (251 words), F0 ≈210Hz | -14.02 LUFS, TP +1.31 |
 
 Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 LUFS, music always audible.**
 
@@ -48,6 +49,23 @@ technique, never the footage/script/audio itself:
 - **Narration 4.7 wps is the ceiling;** engine TTS tops out ~4.1 wps at speed cap
   1.25 --target (113 words → 27.7s). Always voice with `--target <words/4.2>` and
   report the achieved wps honestly.
+- **Second reference (A_YlyvnhLA0, grandma video): drastic reframing even in one
+  room.** 30 hard cuts in a single bedroom/office set — top-down ↔ face close ↔
+  over-shoulder ↔ full-body, seated/lying/fallen poses, mouth-open scream faces.
+  Our medium-everything framing measured only 6 hard cuts (0.35) vs their 30.
+  **Rule: alternate framing extremes per beat (close face ↔ medium ↔ high/top-down),
+  put `close` on every reveal word, vary `height` ground/high/chest — subtle az
+  drift does not count as a cut.** Seated beats: `sit` moves the actor onto the
+  furniture seat and can cause overlap/BACK — only use with a check pass.
+- **Captions TOP-center** (both references): engine `word` style base=0.09 in
+  `bounce/tools/post.py`. Never over faces.
+- **Voice tempo to reach reference pace:** if `--target` alone lands <4.2 wps,
+  post-speed the voice stem with ffmpeg `atempo=1.15` (pitch-preserved) and scale
+  `timings.json` times by 1/1.15 before rendering (135 words: 35.8s→31.1s = 4.34 wps).
+  Keep the locked Roger pitch (user's own preview voice ≈190Hz); reference
+  narrators measure 200-210Hz — report the gap, don't swap to a deep wrong voice.
+- **Whoosh on every beat start** in plan sfx (cut energy), twist boom+growl on
+  every reveal word on top.
 - **Loudness -13.2 LUFS, hot peaks allowed** (ref TP +0.08). Our -13.5 clamp is fine;
   do not over-compress the life out of it.
 - **Music bed must be a real generated loop** (`audio/music.wav`, code-made, 122 BPM
@@ -221,7 +239,10 @@ House rules distilled from all four:
 - **Held signs/props tell the twist** (sticky note, sign, phone): hold item must be
   visible in the shot that names it (check PICTURE enforces this).
 - **Crowd/chaos escalation** at climax (extras, followers) — finale bigger than intro.
-- Captions: engine one-word Fredoka lowercase at 61% — keep, it matches all four channels.
+- Captions: engine one-word Fredoka lowercase at the **TOP of frame** (base≈0.09 in
+  `bounce/tools/post.py` STYLES["word"]) — measured on BOTH Xenost references
+  (vdtc97lbbNI + A_YlyvnhLA0): captions sit top-center above the action, never over
+  faces. The old 61% position was wrong; do not revert it.
 
 ### Blender visual pipeline (exact settings that make it look 3D/pro)
 
@@ -303,8 +324,9 @@ Render is **Eevee (Blender 5.3)** via `bounce/render/blender_render.py`:
 References are frame-grabs: huge character, one-word top text. Our stronger version:
 - Big furious/shocked dad face top-center sticker (white border), gf scream bottom-left,
   Zenost shocked bottom-right — crops from the final video frames
-- **Never crop through the burned-in caption line** (61% height): crop faces above it
-  (dad chin above caption, gf mouth above caption) or the word fragments look like errors
+- **Never crop through the burned-in caption** (now TOP of frame, ~9% height):
+  start sticker crops below ~15% of frame height, and view the finished thumbnail
+  to confirm no caption fragments or cut-off faces/text
 - Text top: Montserrat 900, white with thick black stroke; keyword in yellow (`DAD?!`)
 - Bottom red banner, auto-fit font so text never overflows: `WHO'S THE REAL OWNER?!`
 - Saturation ×1.12, sharpness ×1.4
