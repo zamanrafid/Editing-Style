@@ -1,41 +1,28 @@
 ---
 name: roblox-comedy-editing
-description: Editing style for fast, vertical Roblox-style family/school/office comedy videos (Shorts, Reels, long episodes). Use whenever the user asks to edit, storyboard, time or render a blocky-character comedy video, or mentions Zenost, Revost, Reyon or Zeyon episodes, even in Banglish.
+description: Editing style for fast Roblox-style family, school and office comedy videos, both vertical Shorts or Reels and horizontal long episodes. Use whenever the user asks to edit, storyboard, time or render a blocky-character comedy video, or mentions Zenost, Revost, Reyon or Zeyon episodes, even in Banglish.
 ---
 
-# Roblox comedy video, A to Z (v5)
+# Roblox comedy video, A to Z (v6)
 
-Status (v5): visual and loudness values marked "measured" come from ONE reference Short ("Someone knocked on our DOOR", 36.6 s). Structure and word rate are measured from the same Short. SFX names are suggestions, not identified by ear.
+Status (v6): "measured" values come from two reference videos: one Short (36.6 s, 9:16) and one long episode (14 min 47 s, 16:9). Story timings for the long format were read from sampled frames, so treat them as approximate. SFX names are suggestions, not identified by ear.
 
-Use only the user's own characters, stories, sounds and artwork. Read the channel skill first (zenost-style-video / revost-style-video / reyon-style-video / zeyon-style-video) for cast, voice lock, staging and render rules, then apply this file's structure, SFX and workflow rules.
+Use only the user's own characters, stories, sounds and artwork.
 
-> **Integration lock (2026-12-23, editing-style repo): this is the UNIVERSAL
-> skill read by all four channel skills. Where this file and a channel skill
-> disagree, the channel skill wins on: exact cast/avatar IDs, sets, locked
-> voice, Blender/Eevee pipeline, twist-boom recipe and final loudness.
-> This file wins on: episode structure/timing table, workflow approval
-> gates, SFX cue sheet, title pattern, safe zones and upload/QA steps.
-> Conflicts resolved once here so nothing downstream guesses:**
-> - **Loudness:** this v5 reference measures -16 LUFS, but the house ship
->   target stays **-13.5 LUFS TP -1.5** (measured on 4+ Xenost references).
->   -16 LUFS is that ONE video only — do not ship it.
-> - **Music:** v5 says 18–22 dB under voice; house ship = soft pad-only
->   loop (no kick/hats) at **--music-db 18**, voice upfront. (The old
->   percussive bed at -12 dB was flagged "too loud" by the user — retired.)
-> - **Captions:** v5 reference = ALL CAPS heavy geometric sans at ~15% from
->   top. House engine = one-word Fredoka lowercase at TOP (~9%, `base=0.09`).
->   Both agree it is top-center, never over faces — keep the engine style
->   unless the user explicitly asks for the ALL-CAPS restyle.
-> - **Length:** v5 reference is 36.6 s (35–45 s); house target 40–60 s with
->   the v5 structure scaled proportionally (see timing table below).
+## Choose the format first
+| | Short | Long |
+|---|---|---|
+| Size | 1080x1920 | 1920x1080 |
+| Length | 35-45 s | 10-15 min |
+| Shot length (measured) | avg 1.1 s | avg 1.3 s |
+| Captions | one word, top | phrase, bottom |
+| Loudness (measured) | -16 LUFS, LRA 3 | -15 LUFS, LRA 2.6 |
+| Ending | question to viewers | cliffhanger + question + next episode |
+
+Cast, sets, poses and SFX apply to both.
 
 ## Workflow (stop for approval after steps 1, 3, 5 and 7)
-1. Idea and title. 2. Script. 3. Voice. 4. Word timings. 5. Characters. 6. Sets. 7. First 10 s animated. 8. Full animation. 9. Captions, SFX, music. 10. QA. 11. Render. 12. Upload.
-
-Approval gates apply to new-topic ideation. Exception: when the user just says a
-channel name ("Zenost", "Revost", "Reyon", "Zeyon") asking for that channel's next
-video, the channel skill's "make it immediately, no questions" rule wins — run the
-gates silently and only stop if a real blocker appears (missing script/voice).
+1. Idea and title. 2. Script. 3. Voice. 4. Word timings. 5. Characters. 6. Sets. 7. Test cut (Short: first 10 s; Long: first 60 s). 8. Full animation (Long: one chapter at a time). 9. Captions, SFX, music. 10. QA. 11. Render. 12. Upload.
 
 ## Idea and title
 - One everyday problem the whole family reacts to.
@@ -44,25 +31,18 @@ gates silently and only stop if a real blocker appears (missing script/voice).
 
 ## Script
 - Simple words, short sentences, family safe.
-- Follow the timing table below. Write a new story; never copy the reference's lines or plot.
+- Follow the structure for the chosen format. Write a new story; never copy the reference's lines or plot.
 - Output a shot list: shot, line, characters, action, face, location, SFX.
 
 ## Voice and timing
 - Record or generate the whole script in one take with a voice the user is licensed to use.
-  House rule: the locked universal voice (assets/voice-reference/voice-preview.mp3,
-  see zenost-style-video §1) for all channels; a user-supplied vo_raw.mp3 always wins.
-- Get word timestamps (faster-whisper / engine timings.json). Every cut, face change and SFX lands on a word.
+- Get word timestamps (faster-whisper). Every cut, face change and SFX lands on a word.
 
 ## Cast (keep looks identical in every video)
-Shorthand only — exact avatar IDs and looks live in the channel skills, which win:
-- ZENOST (family): zenost, zenost_girlfriend, zenost_dad, zenost_mom,
-  zenost_little_brother, zenost_cat, zenost_grandpa, zenost_grandma (+ big brother, ivy).
-- REVOST (office): revost_ceo, revost_dad_president, revost_female_pa,
-  revost_female_secretary, revost_grandpa_chairman.
-- REYON (friendship): reyon, reyon_girlfriend, reyon_best_friend, reyon_close_friend.
-- ZEYON (school): zeyon, zeyon_crush, zeyon_english_teacher_pretty,
-  zeyon_science_teacher_strict.
-- Guests: any of the 33 town-story-cast characters, supporting only.
+- ZENOST (family): Zenost, girlfriend, dad, mom, little brother, cat, grandpa, grandma.
+- REVOST (office): Revost the boss, PA, secretary, employees.
+- REYON (friendship): Reyon, girlfriend, best friend, friends.
+- ZEYON (school): Zeyon, madam, two strict sirs, classmates.
 - Show a front-view contact sheet of the cast before animating.
 
 ## Sets
@@ -72,9 +52,11 @@ Shorthand only — exact avatar IDs and looks live in the channel skills, which 
 ## Poses
 Proud, pointing, shocked, crying, sitting, waving, panicking, laughing, hands up, plus a small idle on top.
 
+# SHORT
+
 ## Format
-- Shorts: 1080x1920, 30 fps, 35-45 s (reference: 36.6 s) — scale the timing table for the house 40-60 s target. Long episodes are not covered by the reference; use the channel skill's Long (16:9) rules.
-- Keep text and faces out of the top 10% and bottom 20% (captions sit in the top band, ~9-15% from top, never over faces).
+- 1080x1920, 30 fps, 35-45 s (reference: 36.6 s).
+- Keep text and faces out of the top 10% and bottom 20%.
 
 ## Structure and timing (measured from the reference; about 170 words, 4.5 words per second)
 | Time | Beat | Job |
@@ -110,15 +92,29 @@ Scale the times for other lengths. Narration is first person, past tense, short 
 - Readable prop joke: large sign ("NOBODY HOME!").
 - Set-piece: strong dad lifts a car, then boxes rain down.
 
-## Audio (measured on the v5 reference; house ship values in Integration lock)
-- Reference: integrated -16 LUFS, loudness range 3 LU (very even, heavily levelled).
-  House ship: **-13.5 LUFS, TP -1.5** (channel skills win).
+## Audio (measured)
+- Integrated loudness -16 LUFS, loudness range 3 LU (very even, heavily levelled).
 - Almost no silence: something plays from start to end.
 - Music, voice and SFX were not separated; keep voice clearly on top.
-- Music: soft pad-only code-made loop, --music-db 18 under voice (see lock above).
+
+## Editing recipes (visual, 30 fps; starting values, tune by eye)
+| Effect | When | How |
+|---|---|---|
+| Push-in | default on every shot | scale 100% to 106-110% across the shot |
+| Drift | wide shots | slow sideways or orbit move |
+| Snap zoom | roast, shock | 100% to 135% in 3 frames, hold |
+| Shake | hit, fall, boom | 8 frames, 12 px decaying to 0 (at 1080 wide) |
+| Knock rings | door knock | 2 thin white circles expanding, 12 frames |
+| Power rings | special ability | pink concentric rings pulsing around head, 18 frames |
+| Vibration lines | phone buzz | short white lines beside the phone |
+| Body gag | every reaction | one big move: jump, dive, hide, freeze, lift |
+| Tears, glowing eyes | sad, controlled | flat blue streams; bright white or gold eyes |
+
+## SFX pack
+`python3 scripts/make_sfx.py sfx` makes original synthesized WAVs: whoosh, boom, boing, pop, ding, knock, slap, bonk, buzz, scratch, crickets, riser, sad. Place each on the word or frame it belongs to. Use at most one loud effect at a time.
 
 ## SFX and visual cue sheet
-Suggested pairings (only the cut whoosh and ability sound come from the third-party guide; none is confirmed from reference video). Use licensed or royalty-free sounds.
+Suggested pairings (only the cut whoosh and ability sound come from the third-party guide; none is confirmed from reference video). Use the SFX pack or other licensed sounds.
 
 | Moment | SFX | Visual |
 |---|---|---|
@@ -128,23 +124,69 @@ Suggested pairings (only the cut whoosh and ability sound come from the third-pa
 | Key word | pop or click | instant caption swap |
 | Hit, slap, fall | slap, bonk, thud | shake 6-10 frames |
 | Roast | record scratch, then silence | snap close-up, shocked face |
-| Awkward pause | crickets | still wide shot |
+| Awkward pause | crickets | wide shot, slow drift |
 | Sad or regret | sad trombone or violin | black and white, slow push |
 | Set-piece | riser then boom | low view of lifted object |
 | Twist | ding or dramatic sting | hard cut to prop insert |
 | Ending | short sting | comment prompt over the last shot |
 
-Levels (house ship): final mix **-13.5 LUFS TP -1.5**; SFX peaks about 6-10 dB under
-the voice (RMS ≈6 dB under voice RMS, plan gains ×1.6); music soft pad 18 dB under.
-(The -16 LUFS / 18-22 dB figures above are the single v5 reference's measurements.)
+Levels: final mix -16 LUFS (Short) or -15 LUFS (Long); SFX peaks about 6-10 dB under the voice; music 18-22 dB under.
+
+# LONG
+
+## Format
+- 1920x1080, 30 fps, 10-15 min (reference: 14:47).
+- Words: about 3.5-4 per second (estimated from the first 36 s of captions), so roughly 2,100-3,600 words.
+- First-person, past-tense narration with short character lines mixed in.
+
+## Structure (approximate, from the reference)
+| Time | Beat |
+|---|---|
+| 0-15 s | recap of last episode, then the unsolved clue |
+| 15-35 s | villain revealed: who he is, what he can do |
+| 35-60 s | chaos starts and reaches the family |
+| 1-5 min | chapter 1: first fight at home |
+| 5-8 min | chapter 2: aftermath, travel to a new place |
+| 8-11 min | chapter 3: fight inside the hideout |
+| 11-14 min | final chapter: villain confronted, emotional turn |
+| last 30-40 s | things get worse, race to stop it, ask "what happens next?", tease next episode |
+
+Scale chapter times to the chosen length. Each chapter needs its own problem, payoff and new location.
+
+## Cuts and camera (measured)
+- 675 shots in 887 s: average 1.3 s, median 1.2 s. First cut at 0.6 s.
+- The pace stays fast to the end (about 30-55 cuts every minute). Do not slow down after the hook.
+- Hard cuts. Mix wide, close face, over-shoulder, overhead, low view and prop or screen inserts.
+
+## Captions (from frames)
+- Short phrase or one sentence, ALL CAPS, white, heavy geometric sans.
+- Centred, near the bottom edge (about 90% down), same place in every shot.
+
+## Look and effects (from frames)
+- Bright daytime by default; change the colour grade for mood: warm orange for a vision, dark red for rage, blue for underwater, night city for the climax.
+- Seen effects: glowing eyes, control strings, tear streams, floating dark orbs, ground cracks, broken ceiling and debris.
+- Signs and screens carry jokes and information (one-word sign, breaking-news TV).
+
+## Audio (measured)
+- -15 LUFS, loudness range 2.6 LU, no silent gap of 0.3 s or longer (below -35 dB).
+- Keep ambience or music under every pause.
+
+# BOTH
+
+## Built for recommendations (both formats; editing style stays as above)
+- Long upload: 16:9 thumbnail with one big reaction face and 0-3 words; add chapter timestamps.
+- No single ideal length: cut anything that does not serve the story.
+- Short: must stop the swipe in 1-2 s; make the ending loop or prompt a comment; judge by viewed vs swiped away and retention.
+- Long: title and thumbnail promise one clear thing; the first 30 s delivers it; end screen points to the next episode.
+- Original story, characters and animation in every upload; no re-uploads or copied scripts.
+- Series playlists; link a Short to its related long episode.
+- Review analytics at 48 h and 7 days and change one thing at a time.
 
 ## Before render
-Check: hook in first 2 s, captions readable, same character looks as earlier episodes, ending cuts fast.
+Check: hook in first 2 s (Long: recap or clue on screen from frame 1), captions readable, same character looks as earlier episodes, ending cuts fast.
 
 ## Render
-- Final: 1080x1920, 30 fps, H.264, AAC 192k.
-- House pipeline on this laptop: master 720x1280 samples16 final → upscale lanczos
-  1080x1920 crf18 (native 1080p ≈5h — channel skill §4/§5 wins over the CRF17 line).
+- Short 1080x1920, long 1920x1080; 30 fps, H.264 (CRF 17), AAC 192k.
 - Test render a few frames first; check missing textures.
 
 ## Upload
@@ -153,4 +195,4 @@ Check: hook in first 2 s, captions readable, same character looks as earlier epi
 - After 48 hours check retention; note where viewers drop and adjust the next script.
 
 ## Verifying against video
-From 3-5 reference videos: extract frames, detect cuts with ffmpeg, measure shot length, zooms, captions, transitions and loudness. Ask the user to note sounds with timestamps. Replace the values above with measured ones.
+From 3-5 reference videos: extract frames, detect cuts with ffmpeg, measure shot length, zooms, captions, transitions and loudness. Ask the user to note sounds with timestamps. Update the values above when a new reference differs.
