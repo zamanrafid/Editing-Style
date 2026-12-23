@@ -40,6 +40,7 @@ friend ruins it → girlfriend saves/reveals. Light slang OK, zero swearing,
 no romance beyond playful/family-friendly.
 
 ## Shared house style (same measurements as zenost-style-video)
+> Universal structure/SFX/workflow (v5): also read skills/roblox-comedy-editing/SKILL.md - channel rules above win on cast/voice/loudness (-13.5 LUFS)/music (soft pad -18dB)/pipeline.
 
 Read the `zenost-style-video` skill first, then apply Reyon differences below.
 Essentials:
@@ -52,7 +53,7 @@ Essentials:
 - Movement every beat: walk/run to meet, wave, point pose, hands_on_head panic,
   dance/jump only on celebration beats
 - Twist sound on reveal words: sub boom + crack + growl + short riser (see shared skill)
-- Music bed -12dB under voice, loudness -13.5 LUFS, music must be original/code-made
+- Music bed soft pad-only -18dB under voice, loudness -13.5 LUFS, music must be original/code-made
 - Hook: friend group running/arguing in first second, big motion
 
 ## Reference-level editing — ALL in Blender (mandatory)
@@ -82,7 +83,7 @@ vdtc97lbbNI, 2026-12-20 — full rules in the zenost-style-video skill, mandator
 Non-negotiables: ≥2 sets with a mid-video place change (a one-room video measures
 ~0.25 hard cuts/s and feels static); characters fill the frame (no distant wide
 hook >1s); action/gag/entrance per beat, finale bigger than intro; real generated
-`audio/music.wav` at --music-db 12 (engine synth bed alone = inaudible, a fail);
+`audio/music.wav` at --music-db 18 soft pad (engine synth bed alone = inaudible, a fail; percussive -12dB bed retired as too loud);
 every beat needs a shot at `at: 0`; no `prop:` close shots (camera inside the
 actor); `medium` framing by default, `xclose` only for the climax reveal; verify
 on the final file with ffmpeg scdet (≥0.7 hard cuts/s) + preview 0 empty frames.
@@ -96,7 +97,7 @@ Wide shots centre the group. Check must be 0 problems (BACK/BLOCK/INSIDE/EDGE).
 **SFX:** twist boom (sub 115→37Hz punch + crack transient + growl + minor stab,
 0.2s riser before) on reveal/"caught" words; pops on jumps/landings (`thud`),
 phone `ding`, sparkle on plan reveals, whoosh only on place changes, footsteps
-automatic. Gains ×1.6, ≈60+ events/video, music -12dB under voice,
+automatic. Gains ×1.6, ≈60+ events/video, music soft pad -18dB under voice,
 loudnorm -13.5 LUFS TP -1.5. Original/code-made music only.
 
 **Expression:** face at w0 for EVERY actor + re-assert at key words. Reyon smug =
@@ -115,7 +116,7 @@ Vivid grade in post; bright Reyon colours come from grade, not extra filters.
 1080×1920. Reyon + best friend big shocked faces (two-shot sticker collage),
 huge Montserrat-900 text top: white, keyword in **sky blue** (#38BDF8).
 Bottom banner in teal: `BRO TRUSTED THE WRONG FRIEND?!` style question.
-Faces cropped ABOVE the burned caption line (61% height) — no caption fragments.
+Faces cropped BELOW the burned caption line (TOP of frame, base=0.09 — start stickers below ~15% height) — no caption fragments.
 Saturation ×1.15, sharpness ×1.4. Keep it youthful/bright, not luxury-dark.
 
 ## ⚠️ Strike / channel-safety rules (mandatory, every video)

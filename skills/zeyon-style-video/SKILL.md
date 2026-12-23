@@ -41,6 +41,7 @@ Clean school humour only: no romance beyond shy/cute, no disrespectful teacher p
 that mocks real teachers harshly — funny, not mean.
 
 ## Shared house style (same measurements as zenost-style-video)
+> Universal structure/SFX/workflow (v5): also read skills/roblox-comedy-editing/SKILL.md - channel rules above win on cast/voice/loudness (-13.5 LUFS)/music (soft pad -18dB)/pipeline.
 
 Read the `zenost-style-video` skill first, then apply Zeyon differences below.
 Essentials:
@@ -55,7 +56,7 @@ Essentials:
   point pose, hands_on_head panic, teacher arms_crossed authority
 - Twist sound on reveal words ("caught!", teacher enter): sub boom + crack + growl
   + short riser (see shared skill). Phone buzz/ding for phone-caught beats.
-- Music bed -12dB under voice, loudness -13.5 LUFS, music must be original/code-made
+- Music bed soft pad-only -18dB under voice, loudness -13.5 LUFS, music must be original/code-made
 - Hook: student running to class / alarm face in first second
 
 ## Reference-level editing — ALL in Blender (mandatory)
@@ -86,7 +87,7 @@ vdtc97lbbNI, 2026-12-20 — full rules in the zenost-style-video skill, mandator
 Non-negotiables: ≥2 sets with a mid-video place change (a one-room video measures
 ~0.25 hard cuts/s and feels static); characters fill the frame (no distant wide
 hook >1s); action/gag/entrance per beat, finale bigger than intro; real generated
-`audio/music.wav` at --music-db 12 (engine synth bed alone = inaudible, a fail);
+`audio/music.wav` at --music-db 18 soft pad (engine synth bed alone = inaudible, a fail; percussive -12dB bed retired as too loud);
 every beat needs a shot at `at: 0`; no `prop:` close shots (camera inside the
 actor); `medium` framing by default, `xclose` only for the climax reveal; verify
 on the final file with ffmpeg scdet (≥0.7 hard cuts/s) + preview 0 empty frames.
@@ -101,7 +102,7 @@ Runs to class = follow shots. Wide shots centre the group. Check = 0 problems.
 0.2s riser before) on "caught!"/teacher-enter/reveal words; phone `ding`/`ui_pop`
 when phone is caught, `wood_knock` door knocks, `thud` desk-slam/fall impacts,
 whoosh only on place changes, footsteps automatic. Gains ×1.6, ≈60+ events/video,
-music -12dB under voice, loudnorm -13.5 LUFS TP -1.5. Original music only.
+music soft pad -18dB under voice, loudnorm -13.5 LUFS TP -1.5. Original music only.
 
 **Expression:** face at w0 for EVERY actor + re-assert at key words. Strict teacher =
 `furious`, caught Zeyon = `terror`/`shock`, English teacher = `smug`/`happy`,
@@ -119,8 +120,8 @@ Vivid grade in post, no extra saturation stacking.
 1080×1920. Zeyon shocked face big center-left + strict teacher furious face top-right
 (sticker collage, white borders). Huge Montserrat-900 text top: white, keyword in
 **green** (#22C55E, chalkboard vibe). Bottom banner dark green:
-`THE TEACHER SAW EVERYTHING?!` style question. Faces cropped ABOVE the burned
-caption line (61% height) — no caption fragments, no cut-off chins.
+`THE TEACHER SAW EVERYTHING?!` style question. Faces cropped BELOW the burned
+caption line (TOP of frame, base=0.09 — start stickers below ~15% height) — no caption fragments, no cut-off chins.
 Saturation ×1.12, sharpness ×1.4.
 
 ## ⚠️ Strike / channel-safety rules (mandatory, every video)

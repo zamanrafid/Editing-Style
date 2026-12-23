@@ -1,8 +1,10 @@
 # Editing Style — Zenost / Revost / Reyon / Zeyon Video Skills
 
 AI agent skills for making vertical Roblox-style story Shorts in the
-[Town Story engine](https://github.com/) style, matched to four YouTube channels —
-one character universe per channel:
+[Town Story engine](https://github.com/zamanrafid/Editing-Style) style, matched to
+four YouTube channels — one character universe per channel — plus one universal
+editing skill (`roblox-comedy-editing`, v5, added 2026-12-23) that all channel
+skills read for episode structure, SFX cues and workflow:
 
 | Say this | Skill | Channel style |
 |---|---|---|
@@ -10,6 +12,7 @@ one character universe per channel:
 | **Revost** | `skills/revost-style-video/` | CEO / President old-money office comedy |
 | **Reyon** | `skills/reyon-style-video/` | Young-adult friendship / hangout comedy |
 | **Zeyon** | `skills/zeyon-style-video/` | College student & teacher comedy |
+| *(universal)* | `skills/roblox-comedy-editing/` | Structure/timing table, SFX cue sheet, workflow gates, title pattern, upload/QA — read by all four channels |
 
 Just say the name (e.g. *"Revost video banao"*) and the matching skill drives the whole
 edit — script staging, expressions, camera angles, SFX, twist sound, Blender render,
@@ -45,8 +48,9 @@ Channels now differ by pacing only:
 
 House style: cut every 0.7–2s on the action word, big close-up expressions
 (blocky faces: furious / terror / scream / sus / smug), twist boom sound
-(sub punch + crack + growl + riser) on reveal words, continuous music bed
--12dB under voice, -13.5 LUFS master, Blender Eevee final quality
+(sub punch + crack + growl + riser) on reveal words, soft pad-only music bed
+-18dB under voice (felt, not heard; the old percussive -12dB bed was flagged
+too loud and is retired), -13.5 LUFS master, Blender Eevee final quality
 (raytraced GI, DOF auto, motion blur, bloom compositor) → 1080×1920 output.
 Thumbnails: huge faces, Montserrat-900 text, yellow keyword, bottom banner question.
 
@@ -75,6 +79,9 @@ Then ask the agent for that character's next video.
 assets/
   voice-reference/voice-preview.mp3   universal 4-channel voice reference (locked 2026-12-19)
 skills/
+  roblox-comedy-editing/SKILL.md universal v5: episode structure (36.6s reference,
+                                 scaled), SFX cue sheet, approval-gate workflow,
+                                 title pattern, safe zones, upload/QA + verify method
   zenost-style-video/SKILL.md    family universe, all 9 family members (full pipeline + measured data)
   revost-style-video/SKILL.md    CEO/president office universe + town guests
   reyon-style-video/SKILL.md     friends/hangout universe + town guests

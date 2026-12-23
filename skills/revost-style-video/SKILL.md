@@ -42,6 +42,7 @@ reveal (black card / president arrives / grandpa owns the building).
 Family-friendly, no swearing, no insults about real people.
 
 ## Shared house style (same measurements as zenost-style-video)
+> Universal structure/SFX/workflow (v5): also read skills/roblox-comedy-editing/SKILL.md - channel rules above win on cast/voice/loudness (-13.5 LUFS)/music (soft pad -18dB)/pipeline.
 
 Full pipeline, staging, sound and render rules live in the `zenost-style-video` skill —
 read it first, then apply Revost differences below. Essentials:
@@ -53,7 +54,7 @@ read it first, then apply Revost differences below. Essentials:
 - ⚠️ hop/jump forces joy face — remove hops where face must stay serious
 - Movement every beat: walk, point pose, arms_crossed, facepalm for CEO frustration
 - Twist sound on reveal words: sub boom + crack + growl + short riser (see shared skill)
-- Music bed -12dB under voice, loudness -13.5 LUFS, music must be original/code-made
+- Music bed soft pad-only -18dB under voice, loudness -13.5 LUFS, music must be original/code-made
 
 ## Reference-level editing — ALL in Blender (mandatory)
 
@@ -83,7 +84,7 @@ vdtc97lbbNI, 2026-12-20 — full rules in the zenost-style-video skill, mandator
 Non-negotiables: ≥2 sets with a mid-video place change (a one-room video measures
 ~0.25 hard cuts/s and feels static); characters fill the frame (no distant wide
 hook >1s); action/gag/entrance per beat, finale bigger than intro; real generated
-`audio/music.wav` at --music-db 12 (engine synth bed alone = inaudible, a fail);
+`audio/music.wav` at --music-db 18 soft pad (engine synth bed alone = inaudible, a fail; percussive -12dB bed retired as too loud);
 every beat needs a shot at `at: 0`; no `prop:` close shots (camera inside the
 actor); `medium` framing by default, `xclose` only for the climax reveal; verify
 on the final file with ffmpeg scdet (≥0.7 hard cuts/s) + preview 0 empty frames.
@@ -97,7 +98,7 @@ the group, follow on walkers. Check must be 0 problems (BACK/BLOCK/INSIDE/EDGE).
 **SFX:** twist boom (sub 115→37Hz punch + crack transient + growl + minor stab,
 0.2s riser before) on reveal words; `ding` card/approval moments, `ui_pop`
 small accents, `whoosh` only on place changes, `thud` impacts. Gains ×1.6,
-≈60+ events/video, music -12dB under voice, loudnorm -13.5 LUFS TP -1.5.
+≈60+ events/video, music soft pad -18dB under voice, loudnorm -13.5 LUFS TP -1.5.
 Original/code-made music only — never copyrighted tracks.
 
 **Expression:** face at w0 for EVERY actor + re-assert at key words. CEO = `smug`
@@ -115,8 +116,8 @@ this laptop ≈5 hours — never do it. Vivid grade in post, no extra saturation
 
 1080×1920. CEO or President big face center (angry/smug), huge Montserrat-900 text top:
 white, keyword in **gold yellow** (#FFD400). Bottom banner in navy/black (not red):
-`MY BOSS IS BROKE?!` style question. Faces cropped ABOVE the burned caption line
-(61% height) so no caption fragments appear. Saturation ×1.12, sharpness ×1.4.
+`MY BOSS IS BROKE?!` style question. Faces cropped BELOW the burned caption line
+(TOP of frame, base=0.09; start stickers below ~15% height) so no caption fragments appear. Saturation ×1.12, sharpness ×1.4.
 
 ## ⚠️ Strike / channel-safety rules (mandatory, every video)
 

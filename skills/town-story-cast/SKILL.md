@@ -77,6 +77,7 @@ The universe lead (Zenost/Revost/Reyon/Zeyon) always stays the main character.
   (but the two named Zeyon teachers stay the leads), classmates as class crowd leads.
 
 ## Shared rules (same as zenost-style-video — read it first)
+> Universal structure/SFX/workflow (v5): also read `skills/roblox-comedy-editing/SKILL.md` — channel rules win on cast/voice/loudness (-13.5 LUFS)/music (soft pad -18dB)/pipeline.
 
 - Cuts 1.0–2.4/s by format, hook motion <1s (Shorts) / tease <5s (Long)
 - Face at w0 for EVERY actor + re-assert at key words; correct texture per emotion
@@ -85,7 +86,7 @@ The universe lead (Zenost/Revost/Reyon/Zeyon) always stays the main character.
 - ⚠️ point *verb* turns body (BACK) — use pose `point`
 - Movement every beat (walk/run/wave/pose/look ≤45°); spacing ≥4.5 studs
 - Twist sound on reveal words: sub punch + crack + growl + riser (recipe in
-  zenost-style-video §3); SFX on action words; music -12dB; loudness -13.5 LUFS
+  zenost-style-video §3); SFX on action words; music soft pad -18dB; loudness -13.5 LUFS
 - Blender: Eevee final quality (raytrace GI, shadow rays 3), DOF auto + motion
   blur 0.5 ON, master 720p samples16 → upscale 1080p (native ≈5h here, never)
 - Formats: Shorts 1080×1920 + Long 1920×1080 — specs in zenost-style-video

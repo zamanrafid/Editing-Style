@@ -1,6 +1,6 @@
 ---
 name: zenost-style-video
-description: Make Zenost-style vertical Roblox story Shorts (Town Story engine) matching Xenost, GreenBroRants, zastey-44 and Gorilla Dad channels — fast narration, cut every 1–2s, big expressions, twist boom sound, loud music bed, and bold thumbnails. Use whenever the user wants a Zenost video, a story Short in this style, or mentions these channels.
+description: Make Zenost-style vertical Roblox story Shorts (Town Story engine) matching Xenost, GreenBroRants, zastey-44 and Gorilla Dad channels — fast narration, cut every 1–2s, big expressions, twist boom sound, soft music pad under voice, and bold thumbnails. Use whenever the user wants a Zenost video, a story Short in this style, or mentions these channels.
 ---
 
 # Zenost-Style Video (Xenost / GreenBroRants / zastey / Gorilla Dad style)
@@ -21,7 +21,7 @@ house style. Talk to the user like a beginner: short friendly lines, do the work
 | Xenost | "A fake cop called my GRANDMA!" (A_YlyvnhLA0, measured 2026-12-20) | 49.6s | 30 hard cuts (0.60/s @0.35) — drastic reframing in ONE room | **5.06 words/s** (251 words), F0 ≈210Hz | -14.02 LUFS, TP +1.31 |
 | Xenost | "teacher mic ON" (2BwIpT8956I, measured 2026-12-20) | 39s | **40 hard cuts (1.03/s @0.35)**, 54 @0.2 | fast, F0 — | -12.86 LUFS, TP +0.21 |
 
-Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 LUFS, music always audible.**
+Aim for: **cuts every 0.7–2s, narration 3.8–5 words/s, loudness -13 to -14 LUFS (ship -13.5), soft pad music felt under voice at -18dB (never inaudible synth fallback, never loud percussive bed).**
 
 ## 🎬 Reference edit lock — measured from the Xenost dad video (2026-12-20, mandatory)
 
@@ -106,9 +106,11 @@ technique, never the footage/script/audio itself:
 - **Loudness -13.2 LUFS, hot peaks allowed** (ref TP +0.08). Our -13.5 clamp is fine;
   do not over-compress the life out of it.
 - **Music bed must be a real generated loop** (`audio/music.wav`, code-made, 122 BPM
-  pattern in gen_music style) at --music-db 12. The engine synth bed alone rendered
-  at -44 dB RMS = inaudible in v1 — that is a fail. Check the render log line
-  `bed_rms_db` and the preview stats before final.
+  pattern in gen_music style), shipped as a **soft pad-only loop at --music-db 18**
+  (no kick/hats/busy bass; user flagged the percussive -12 dB bed as too loud —
+  that setting is retired, see BG-music rule above and roblox-comedy-editing lock).
+  The engine synth bed alone rendered at -44 dB RMS = inaudible in v1 — that is a
+  fail too. Check the render log line `bed_rms_db` and the preview stats before final.
 
 ### Pitfalls learned on the pregnancy-test video (v1 → v2, do not repeat)
 
@@ -129,6 +131,50 @@ technique, never the footage/script/audio itself:
   after any turn/walk gag; `check` must be 0 problems AND preview must have
   0 empty frames before the final render.
 
+## v5 universal addendum — roblox-comedy-editing (added 2026-12-23, mandatory)
+
+Full text: `skills/roblox-comedy-editing/SKILL.md`. Measured from ONE more reference
+("Someone knocked on our DOOR", 36.6 s, ~170 words, 4.5 wps, ~32 shots). Copy the
+craft, never the lines/plot/footage. Where it conflicts with the locks above, the
+locks above win (loudness -13.5 TP -1.5, locked voice, twist recipe, Blender pipeline,
+engine captions) — the v5 items below plug the gaps:
+
+- **Episode structure (scale proportionally to 40–60 s):** 0–2 s hook (problem on
+  screen at once) → everyone reacts (one member/shot, funnier each) → pressure rises
+  (visual sign gag) → special-character power moment → twist (phone reveals real
+  cause) → confrontation/roast → set-piece (big physical payoff) → comment prompt
+  ending. First-person past-tense narration, short sentences.
+- **Cutting:** ~32 shots/36.6 s = avg 1.15 s, mostly 0.7–1.9 s, first cut ≈1.0 s.
+  Hard cuts only, slow push-in/drift inside shots, no still frames, no dissolves.
+  Shot types to rotate: wide room, single medium/close, prop insert (phone screen),
+  outside wide, low view for a lifted object. One new action per shot; narrator's
+  subject on screen.
+- **Workflow gates:** idea+title → script → voice → word timings → cast contact
+  sheet → sets → first 10 s animated → full → captions/SFX/music → QA → render →
+  upload. Stop for approval after idea/title, voice, characters and first-10 s —
+  EXCEPT a bare channel-name request ("Zenost"/"Revost"/…) still means make it now.
+- **Titles:** "My [person] can [absurd thing]!", one word in CAPS; offer 5, user picks.
+- **Look/effects (v5 signatures):** saturated flat bright colours, bright midday +
+  indoor fill, no dark rooms; door-knock = thin white expanding rings on the door;
+  ability = pink pulsing concentric rings ~0.6 s; phone buzz = close insert, white
+  vibration lines, readable notification; readable prop sign ("NOBODY HOME!");
+  set-piece = strong dad lifts a car, boxes rain. Keep faces/text out of top 10%
+  and bottom 20%. Poses: proud, pointing, shocked, crying, sitting, waving,
+  panicking, laughing, hands up + small idle.
+- **SFX cue additions** (engine names; v5 pairings are suggestions, not ear-ID'd):
+  hook=impact boom on frame-1 problem, cut=quiet whoosh, ability=same boing every
+  time, slap/fall=bonk/thud + 6–10f shake, roast=record scratch then silence + snap
+  close-up, awkward=crickets + still wide, sad=sad trombone/violin + B&W slow push,
+  twist=ding/sting + hard cut to prop insert, ending=short sting on comment prompt.
+  Twist boom recipe above still owns every reveal word.
+- **Upload/QA:** title + 2-line description + 3–5 hashtags + end question; "Pt 2"
+  naming for hits; at 48 h check retention drops and feed them into the next script.
+  Before render: hook <2 s, captions readable, cast looks unchanged, ending cuts fast.
+- **Verify against any new reference the same way:** extract frames, ffmpeg cut
+  detection, measure shot length/zooms/captions/transitions/loudness; user notes
+  sounds with timestamps; replace values with measured ones (SFX names stay
+  "suggested" until ear-confirmed).
+
 ## Xenost copy checklist (beat the original, don't just copy it)
 
 Measured from Xenost's "can't feel pain" + banana videos — copy the *craft*, never the footage/script:
@@ -141,7 +187,7 @@ Measured from Xenost's "can't feel pain" + banana videos — copy the *craft*, n
 - [ ] Thumbnail = the single most shocking real frame + 3–5 word hook text
 - [ ] Twist sound also at the *second* reveal (owner behind) — Xenost stacks hits per reveal chain
 
-Beating it: add our zoom punch-ins + vignette polish + louder music bed on top of the Xenost formula.
+Beating it: add our zoom punch-ins + vignette polish + felt-not-heard soft pad bed on top of the Xenost formula.
 
 ## 1. Story + voice (speed matters most)
 
@@ -236,9 +282,12 @@ synthesised 0.8s hit, placed at every reveal word with a 0.2s riser before it:
 Place hits at the exact twist words from `timings.json` (reveal word, "behind", "screamed",
 phone ring, final punch word). Full track code: see `make_twist2.py` pattern (numpy, 44.1kHz stereo).
 
-**Levels:** music bed **-12dB under voice** (`--music-db 12`, default 21 is too quiet — bed RMS was
--42dB i.e. inaudible), SFX gains boosted ×1.6 in plan, final loudnorm **-13.5 LUFS, TP -1.5**.
-Music: use `audio/music.mp3` (instrumental loop, no singing) if present, else engine synth bed.
+**Levels:** music bed **soft pad-only loop, -18dB under voice** (`--music-db 18`;
+the old percussive bed at -12dB was flagged too loud by the user and is retired —
+but never the engine synth fallback either: bed RMS -42dB = inaudible = fail),
+SFX gains boosted ×1.6 in plan, SFX peaks ~6–10dB under voice, final loudnorm
+**-13.5 LUFS, TP -1.5**. Music: use `audio/music.wav` (code-made loop, no singing);
+if absent, generate one — synth fallback alone is not shippable.
 
 ## 4. Render pipeline (this laptop is slow — follow this exactly)
 
@@ -255,9 +304,9 @@ python make_video.py voice <name> --target 38
 python make_video.py check <name>        # repeat until "0 problem(s)"
 python make_video.py preview <name> --jobs 4
 # look at sheet_*.jpg yourself, fix staging, check again
-python bounce/tools/story_render.py bounce/clips/<name> --res 720x1280 --samples 16 --quality final --jobs 4 --music-db 12
+python bounce/tools/story_render.py bounce/clips/<name> --res 720x1280 --samples 16 --quality final --jobs 4 --music-db 18
 # if a segment fails: retry only it, then post completes automatically:
-python bounce/tools/story_render.py bounce/clips/<name> --res 720x1280 --samples 16 --quality final --jobs 1 --segs <n> --music-db 12
+python bounce/tools/story_render.py bounce/clips/<name> --res 720x1280 --samples 16 --quality final --jobs 1 --segs <n> --music-db 18
 ```
 
 Failure modes seen: segment crash mid-render (retry that `--segs` alone), missing frames in post
