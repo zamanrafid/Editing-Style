@@ -8,7 +8,11 @@ def noise(n,k=1): return np.convolve(rng.uniform(-1,1,n),np.ones(k)/k,'same')
 def env(x,a=.005,p=2):
     n=len(x); e=(1-np.arange(n)/n)**p; m=max(1,int(a*R)); e[:m]*=np.linspace(0,1,m); return x*e
 def save(name,x,peak=.7):
-    x=x/np.abs(x).max()*peak
+    if name not in('whoosh','pop','buzz','crickets'):  # short room echo
+        x=np.concatenate([x,np.zeros(int(.25*R))]); d=x.copy()
+        for ms,g in((29,.22),(53,.15),(97,.09)):
+            m=int(R*ms/1000); x[m:]+=g*d[:-m]
+    x=np.tanh(1.6*x/np.abs(x).max()); x=x/np.abs(x).max()*peak
     with wave.open(f'{out}/{name}.wav','wb') as w:
         w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes())
 x=t(.22); save('whoosh',noise(len(x),12)*np.sin(np.pi*x/.22)**2,.4)
@@ -24,3 +28,7 @@ x=t(.6); save('scratch',env(noise(len(x),6)*sweep(500+400*np.sin(2*np.pi*5*x)),p
 x=t(1.5); save('crickets',np.sin(2*np.pi*4200*x)*(np.sin(2*np.pi*28*x)>0)*(np.sin(2*np.pi*2*x)>.2),.25)
 x=t(1.5); save('riser',(sweep(150+600*x**2)*.5+noise(len(x),8))*(x/1.5)**2,.6)
 save('sad',np.concatenate([env(sweep(f+4*np.sin(2*np.pi*6*t(d)))+.4*sweep(2*np.full(len(t(d)),f)),.03,.6) for f,d in((311,.35),(293,.35),(277,.35),(262,.9))]),.6)
+x=t(.14); save('step',env(sweep(130-300*x)+.5*noise(len(x),20),.002,5),.35)
+x=t(.4); save('impact',env(sweep(160*np.exp(-9*x)+45),.001,3)+env(noise(len(x),3),.001,14),.9)
+x=t(.5); save('sparkle',sum(env(np.sin(2*np.pi*f*x),p=5)*(x>i*.07) for i,f in enumerate((1568,2093,2637,3136))),.45)
+x=t(.25); save('jump',env(sweep(250+1600*x),.01,2),.5)

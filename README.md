@@ -10,21 +10,28 @@ family/school/office casts). Replaced the previous multi-skill set on
 
 ```
 skills/roblox-comedy-editing/
-  SKILL.md            v6 skill: Short + Long formats, structures, cuts/camera,
-                      captions, look/effects, editing recipes, SFX cue sheet,
-                      audio levels, workflow gates, upload + verify method
+  SKILL.md            v6 skill (updated 2026-12-23): Short + Long formats,
+                      structures, cuts/camera, captions, "match the reference
+                      look" checks (colours, set dressing, caption px sizes),
+                      editing recipes, motion/face/camera presets, SFX cue
+                      sheet, audio levels, workflow gates, upload + verify
   scripts/make_sfx.py regenerates the original synthesized SFX pack
                       (usage: python3 scripts/make_sfx.py sfx)
-  sfx/*.wav           13 synthesized sounds: whoosh, boom, boing, pop, ding,
-                      knock, slap, bonk, buzz, scratch, crickets, riser, sad
-  sfx/sfx_demo.mp3    demo playback of the SFX pack (17.9s)
+  scripts/motion.js   WALK/SIT/FACE/CAMERA/shake presets used by the skill
+  sfx/*.wav           17 synthesized sounds: whoosh, boom, boing, pop, ding,
+                      knock, slap, bonk, buzz, scratch, crickets, riser, sad,
+                      step, impact, sparkle, jump
+  sfx/sfx_demo.mp3    demo playback from the earlier pack (17.9s, kept)
 ```
 
 Inputs (2026-12-23): `Downloads/roblox-comedy-editing.zip` (SKILL.md +
-scripts/ + sfx/), `Downloads/SKILL.md` (identical to the zip's SKILL.md, SHA256
-`F6F65431E35591547E4C5339C565E57896D2E85F9D91E0910027CFFE4448B9A6`), and
-`Downloads/sfx_demo.mp3`. Use only the user's own characters, stories, sounds
-and artwork; the SFX in `sfx/` are original synthesized WAVs (see make_sfx.py).
+scripts/make_sfx.py + scripts/motion.js + 17 sfx WAVs) and
+`Downloads/SKILL.md` (identical to the zip's SKILL.md, SHA256
+`6CF950E9A673E1D9E58D96ADED66207A457761E007F8B878A263FC52F7E41D4C`).
+Verified the same day: `make_sfx.py` regenerates all 17 WAVs byte-identical,
+and the sound/preset names in make_sfx.py, motion.js and SKILL.md all match.
+Use only the user's own characters, stories, sounds and artwork; the SFX in
+`sfx/` are original synthesized WAVs (see make_sfx.py).
 
 ## Install (OpenCode, Windows)
 

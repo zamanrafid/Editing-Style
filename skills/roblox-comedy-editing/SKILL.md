@@ -52,6 +52,38 @@ Cast, sets, poses and SFX apply to both.
 ## Poses
 Proud, pointing, shocked, crying, sitting, waving, panicking, laughing, hands up, plus a small idle on top.
 
+## Match the reference look (check before every render)
+Where this section and a later line differ, follow this section.
+
+### Picture
+- Strong, deep colours and high contrast, never pastel or washed out. Rooms stay well lit.
+- Living room colours (read by eye): lilac wall about #B3A0BC, red door about #800801, dark red-brown wood floor about #4A1A08, navy rug about #0A0A55, dark green sofa, white ceiling and trim.
+- Wood grain on floor, door and tables. Soft shadows under every character and prop.
+
+### Set dressing (living room minimum)
+Door with white frame, gold knob and mail slot, doormat, sofa, rug with light border, coffee table with a small item, TV on a cabinet, wall clock, picture frames, window with trees and sky, ceiling light. No large empty wall.
+
+### Short captions at 1080x1920
+- One word, ALL CAPS, font size about 80 px, white with a 4-5 px black outline.
+- Centre about 290 px from the top (15%).
+
+### Long captions at 1920x1080
+- One phrase or sentence, smaller than Short captions, about 90% down.
+
+### Faces and bodies
+- Simple faces: dot or round eyes, one-line nose, clear mouth. Shocked and crying faces are big and obvious.
+- Body acting is large: jump, dive, hide under something, freeze with arms up.
+- Strong dad has a rounded muscle body, much wider than everyone else.
+
+### Framing
+- Put a character or prop partly in the foreground for depth.
+- Crop freely at frame edges; do not line characters up in a row facing the camera.
+
+### Compare test
+Render one frame per shot type and view each beside a reference frame. Check colour depth, how full the set is, caption size and place, face readability and framing. Fix differences before the full render.
+
+Copy the editing style only. Characters, story, sets and sounds are the user's own.
+
 # SHORT
 
 ## Format
@@ -80,7 +112,7 @@ Scale the times for other lengths. Narration is first person, past tense, short 
 - One new action per shot; the narrator's subject is on screen.
 
 ## Captions (measured)
-- One word at a time, ALL CAPS, white, heavy geometric sans, soft/no thick outline.
+- One word at a time, ALL CAPS, white, heavy geometric sans, thin black outline.
 - Centred horizontally, about 15% from the top; same place in every shot.
 - Instant swap with the voice; no pop or colour highlight visible at 15 fps.
 
@@ -111,7 +143,7 @@ Scale the times for other lengths. Narration is first person, past tense, short 
 | Tears, glowing eyes | sad, controlled | flat blue streams; bright white or gold eyes |
 
 ## SFX pack
-`python3 scripts/make_sfx.py sfx` makes original synthesized WAVs: whoosh, boom, boing, pop, ding, knock, slap, bonk, buzz, scratch, crickets, riser, sad. Place each on the word or frame it belongs to. Use at most one loud effect at a time.
+`python3 scripts/make_sfx.py sfx` makes original synthesized WAVs: whoosh, boom, boing, pop, ding, knock, slap, bonk, buzz, scratch, crickets, riser, sad, step, impact, sparkle, jump. Place each on the word or frame it belongs to. Use at most one loud effect at a time.
 
 ## SFX and visual cue sheet
 Suggested pairings (only the cut whoosh and ability sound come from the third-party guide; none is confirmed from reference video). Use the SFX pack or other licensed sounds.
@@ -196,3 +228,50 @@ Check: hook in first 2 s (Long: recap or clue on screen from frame 1), captions 
 
 ## Verifying against video
 From 3-5 reference videos: extract frames, detect cuts with ffmpeg, measure shot length, zooms, captions, transitions and loudness. Ask the user to note sounds with timestamps. Update the values above when a new reference differs.
+
+## Motion, face and camera (presets in scripts/motion.js)
+These are starting values; check each on the character in a test clip.
+
+### Walking
+| Style | Use | Feel | SFX |
+|---|---|---|---|
+| normal | moving around | even swing | step |
+| run | chase, escape | fast, leaning in | step, faster |
+| sneak | hiding | slow, bent | none or very quiet step |
+| angry | confrontation | stomping | step, louder |
+| sad | regret | slow, head down | none |
+| proud | show-off | chest up | step |
+
+Move the body forward while the legs swing, so feet do not skate. Put one step sound on each foot landing.
+
+### Sitting
+chair (normal talk), relaxed (lazy, smug), scared (curled, trembling), floor (crying, shocked).
+
+### Expression
+neutral, smile, smirk, angry, shocked, scared, sad, crying, proud, sleepy. Change the face on the word that causes it, hold at least 12 frames, and pair it with a body move.
+
+### Camera angle
+| Angle | Use for |
+|---|---|
+| wide | new place, whole family reacting |
+| medium | one person talking or acting |
+| close | shock, roast, emotion |
+| low | strong dad, villain, proud moment |
+| high | small, scared, guilty |
+| overShoulder | two people facing off, looking at a screen |
+| dutch | something is wrong, mind control |
+| topDown | hiding places, chase layout |
+
+Change angle or shot size on every cut; do not use the same one twice in a row.
+
+### Background
+- Layers: foreground prop, characters, furniture, window or sky. Empty walls look cheap.
+- Living room: sofa, rug, TV, clock, pictures, window with trees. Street: houses, trees, lamps, cars. Hideout: ceiling lights, screens, consoles.
+- One strong colour per location, different from the characters' outfits.
+- Add small motion: clock hand, TV flicker, clouds, a pet.
+- Keep one layout per location so doors and furniture never jump between shots.
+
+### Edit rhythm
+- A new shot about every 1.2 s, cut on the word.
+- Pattern: wide, medium, close (joke), reaction, repeat.
+- Start a move before the cut ends so no frame feels frozen.
